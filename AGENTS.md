@@ -33,8 +33,16 @@ Always use this Repo Map to go straight to target files—never run broad direct
 - Never overwrite user data without explicit approval. Database changes require approval.
 - Preserve working functionality and design conventions. Avoid unrelated refactoring and dependencies.
 - Do not install test packages or frameworks without explicit approval. Never claim tests passed unless run.
-- Load `.agents/skills/` only when relevant. For UI work or any mention of Google Stitch, load `$stitch` first.
+- Load `.agents/skills/` only when relevant.
 - FM27 means FM27 Touch on Apple Arcade. Respect Touch features and limits. Read `docs/fm27-touch-reference.md` when present.
+
+## Google Stitch
+Stitch is an online service (a remote MCP server). Do not search the repo for it. For any mention of Stitch, connect like this:
+- Endpoint: `https://stitch.googleapis.com/mcp` (HTTP POST, JSON-RPC).
+- Key: the `STITCH_API_KEY` environment variable is already set. Send it as the `X-Goog-Api-Key` header. Never print or commit it.
+- First call `tools/list` to see the available tools, then use `tools/call`.
+- To find a project or screen: list all projects, match by name, then list that project's screens. Never guess IDs.
+- If a request fails, report the exact error (without the key) and stop. Do not invent a design.
 
 ## Session and Delivery
 - Check branch and working tree before edits. Preserve local changes and do not claim sync or verification without checking.
