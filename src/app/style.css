@@ -25,19 +25,38 @@ h3 { font-size:1.12rem; }
 .mark { width:29px; height:29px; border-radius:4px; background:var(--pine); position:relative; flex:none; }
 .mark::before { content:''; position:absolute; inset:6px 4px; border:1px solid var(--lime); border-radius:2px; background:linear-gradient(90deg,transparent 48%,var(--lime) 49% 51%,transparent 52%); }
 .mark::after { content:''; position:absolute; inset:11px; border:1px solid var(--lime); border-radius:50%; }
-.hero { position:relative; overflow:hidden; isolation:isolate; color:var(--paper); background:var(--pine); border-radius:6px; padding:clamp(22px,5vw,54px); margin-block:20px 18px; }
-.hero-content { position:relative; z-index:1; max-width:655px; }
+.hero {
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  color:var(--paper);
+  background-color:var(--pine);
+  background-size:cover;
+  border-radius:6px;
+  padding:clamp(22px,5vw,54px);
+  margin-block:20px 18px;
+}
+.hero-search {
+  min-height:340px;
+  background-image:linear-gradient(180deg,#0a211b 32%,#0a211be8 53%,#0a211b20 76%),url('/football/touchline-mobile.webp');
+  background-position:center,bottom right;
+  background-size:cover,100% auto;
+  background-repeat:no-repeat;
+}
+.hero-content { max-width:100%; overflow-wrap:anywhere; }
 .hero-content p:last-child { margin-bottom:0; }
-.hero-content > p:not(.eyebrow) { max-width:45ch; color:#e4ece4; }
+.hero-content > p:not(.eyebrow) { max-width:43ch; color:#f0f5eb; }
 .eyebrow,.tag { font-family:var(--mono); font-size:.75rem; font-weight:650; letter-spacing:.045em; }
 .eyebrow { text-transform:uppercase; color:var(--lime); margin-bottom:.8rem; }
-.pitch { position:absolute; width:265px; height:168px; right:-42px; bottom:-75px; transform:rotate(-20deg); border:1px solid; border-radius:8px; color:#9ed4b3; opacity:.23; background:linear-gradient(90deg,transparent 49.7%,currentColor 49.8% 50.2%,transparent 50.3%); }
-.pitch::before,.pitch::after,.pitch i { content:''; border:1px solid; position:absolute; }
-.pitch::before,.pitch::after { width:20%; height:55%; top:22.5%; }
-.pitch::before { left:-1px; }.pitch::after { right:-1px; }
-.pitch i { width:20%; aspect-ratio:1; border-radius:50%; top:50%; left:50%; transform:translate(-50%,-50%); }
-@media(min-width:730px) {
-  .pitch { width:375px; height:235px; bottom:-38px; right:-20px; }
+@media(min-width:650px) {
+  .hero-search {
+    min-height:320px;
+    align-items:center;
+    background-image:linear-gradient(90deg,#0a211bf7 5%,#0a211bdd 44%,#0a211b30 73%,#0a211b0d 100%),url('/football/touchline.webp');
+    background-position:center,center 35%;
+    background-size:cover;
+  }
+  .hero-content { max-width:58%; }
 }
 .search-controls { position:relative; padding:16px; border:1px solid var(--rule); background:var(--white); border-radius:6px; }
 .edition-control { display:flex; border:1px solid var(--pine); border-radius:4px; overflow:hidden; margin-bottom:12px; }
@@ -69,7 +88,19 @@ h3 { font-size:1.12rem; }
 .chevron { font-size:1.35rem; line-height:1; }
 .pagination { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:16px; }
 .back { margin-top:8px; }
-.identity { margin-top:4px; background:repeating-linear-gradient(125deg,#ffffff08 0 1px,transparent 1px 12px),var(--pine); }
+.identity {
+  margin-top:4px;
+  min-height:248px;
+  background-image:linear-gradient(180deg,#0a211bf5,#0a211bd9 48%,#0a211b12 92%),url('/football/stadium-mobile.webp');
+  background-position:center,64% 58%;
+}
+@media(min-width:650px) {
+  .identity {
+    align-items:center;
+    background-image:linear-gradient(90deg,#0a211bf7 5%,#0a211bdd 44%,#0a211b30 73%,#0a211b0d 100%),url('/football/stadium.webp');
+    background-position:center,center 62%;
+  }
+}
 .rating { background:var(--lime); border:1px solid #9caf71; border-radius:6px; padding:clamp(15px,3vw,26px); }
 .rating-summary { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-block:12px; }
 .rating-summary > p { margin:0; }

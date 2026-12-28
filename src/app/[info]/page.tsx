@@ -72,6 +72,14 @@ export default async function Information({params}:Props) {
       <p>Touchline Index is an independent fan project for Football Manager 2027 PC and Football Manager 2027 Touch on Apple devices. It is unaffiliated with Sports Interactive, SEGA or Apple.</p>
       <p>Lookup is free. The site has no accounts, save uploads, ads or public editing. {demo && 'The profiles and club names in this review are fictional.'}</p>
       <Link href="/sources">View the database sources</Link>
+      <section><h2>Photography</h2>
+        <p>The photographs show football scenes. They are used as editorial backgrounds.</p>
+        <ul>
+          <li>Touchline photograph by <a href="https://unsplash.com/photos/AWdCgDDedH0">Emilio Garcia</a></li>
+          <li>Stadium photograph by <a href="https://unsplash.com/photos/DOicNPBVSHs">Alex Simpson</a></li>
+        </ul>
+        <p>Both are used under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+      </section>
     </>}
     {info === 'privacy' && <>
       <p>The site uses one first-party preference cookie, <code>fm_edition</code>, to remember PC or Touch for up to one year. You can remove it through your browser’s website-data settings. The edition, search and page may also be stored in your history as part of the URL.</p>

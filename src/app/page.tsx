@@ -28,8 +28,7 @@ export default async function Home({searchParams}: {searchParams:Promise<Record<
     }
   })();
   return <>
-    <section className="hero">
-      <div className="pitch" aria-hidden="true"><i /></div>
+    <section className="hero hero-search">
       <div className="hero-content">
         <p className="eyebrow">{demo ? 'FM27 / Fictional demo' : 'FM27 / Player database'}</p>
         <h1>Find your next signing.</h1>

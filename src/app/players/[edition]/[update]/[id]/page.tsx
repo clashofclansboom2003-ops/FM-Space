@@ -55,7 +55,6 @@ export default async function Profile({params,searchParams}: Props) {
   return <>
     <Link className="back" href={searchHref(scope.edition,q,safePage)}>← Back to search</Link>
     <section className="hero identity">
-      <div className="pitch" aria-hidden="true"><i /></div>
       <div className="hero-content">
         <p className="eyebrow">FM27 {editionName[scope.edition]} · {scope.label}{demo && ' · Fictional profile'}</p>
         <h1>{player.name}</h1>
