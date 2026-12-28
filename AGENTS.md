@@ -43,3 +43,6 @@ Always use this Repo Map to go straight to target files—never run broad direct
 - Commit and push to `main` only when instructed. Pushing may deploy to Vercel.
 - Keep secrets and personal data out of commits and reports.
 - Final reports should state changes, verification, limitations and commit ID when applicable. For visible UI changes, say what to tap to check them.
+
+## Communication Rule
+Keep all final responses and status updates ultra-concise (short bullet fragments, zero filler or pleasantries). However, for complex multi-file tasks or architectural planning, briefly outline your step-by-step plan first before writing code.
