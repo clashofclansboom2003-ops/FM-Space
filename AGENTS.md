@@ -46,3 +46,7 @@ Always use this Repo Map to go straight to target files—never run broad direct
 
 ## Communication Rule
 Keep all final responses and status updates ultra-concise (short bullet fragments, zero filler or pleasantries). However, for complex multi-file tasks or architectural planning, briefly outline your step-by-step plan first before writing code.
+
+## Stack & UI Rules
+- Stack: Next.js 16.5.3 (App Router), React 19.3.1, TypeScript 5.9.3, Tailwind CSS 4.3.5 (`@tailwindcss/postcss`, CSS-first `@theme` only—never `tailwind.config.js`), Supabase (`@supabase/supabase-js`, `@supabase/ssr`), `pg`, Zod, ESLint 9, Playwright + `axe-core`.
+- Google Stitch & Frontend Design Rule: Whenever building or updating UI from a Google Stitch layout, automatically apply the `frontend-design` skill's visual craft and anti-template rules, **skip all written brainstorm prose, ASCII wireframes, and design essays**, and output clean, responsive, accessible Tailwind v4 code directly.
