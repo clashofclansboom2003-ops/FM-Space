@@ -13,7 +13,7 @@ button:not(:disabled), summary { cursor:pointer; }
 button:disabled,input:disabled { opacity:.62; }
 h1,h2,h3,p { margin:0 0 .65rem; }
 h1,h2,h3 { line-height:1.12; letter-spacing:-.035em; }
-h1 { font-size:clamp(2.15rem,6vw,4.2rem); }
+h1 { font-size:clamp(1.75rem,4vw,2.4rem); }
 h2 { font-size:clamp(1.4rem,3vw,1.85rem); }
 h3 { font-size:1.12rem; }
 .shell { width:min(100% - 32px,1056px); margin-inline:auto; }
@@ -33,50 +33,60 @@ h3 { font-size:1.12rem; }
   background-color:var(--pine);
   background-size:cover;
   border-radius:6px;
-  padding:clamp(22px,5vw,54px);
-  margin-block:20px 18px;
+  padding:clamp(16px,3vw,32px);
+  margin-block:14px;
 }
 .hero-search {
-  min-height:340px;
-  background-image:linear-gradient(180deg,#0a211b 32%,#0a211be8 53%,#0a211b20 76%),url('/football/touchline-mobile.webp');
-  background-position:center,bottom right;
-  background-size:cover,100% auto;
-  background-repeat:no-repeat;
+  min-height:136px;
+  align-items:center;
+  background-image:linear-gradient(90deg,#0a211bfa 0%,#0a211bec 48%,#0a211b20 69%),url('/football/touchline-mobile.webp');
+  background-position:center,center 33%;
 }
-.hero-content { max-width:100%; overflow-wrap:anywhere; }
+.hero-search h1 { max-width:9ch; margin:0; }
+.hero-content { overflow-wrap:anywhere; }
 .hero-content p:last-child { margin-bottom:0; }
 .hero-content > p:not(.eyebrow) { max-width:43ch; color:#f0f5eb; }
 .eyebrow,.tag { font-family:var(--mono); font-size:.75rem; font-weight:650; letter-spacing:.045em; }
 .eyebrow { text-transform:uppercase; color:var(--lime); margin-bottom:.8rem; }
 @media(min-width:650px) {
   .hero-search {
-    min-height:320px;
+    min-height:174px;
     align-items:center;
     background-image:linear-gradient(90deg,#0a211bf7 5%,#0a211bdd 44%,#0a211b30 73%,#0a211b0d 100%),url('/football/touchline.webp');
-    background-position:center,center 35%;
+    background-position:center,center 27%;
     background-size:cover;
   }
-  .hero-content { max-width:58%; }
+  .hero-search h1 { max-width:none; }
 }
-.search-controls { position:relative; padding:16px; border:1px solid var(--rule); background:var(--white); border-radius:6px; }
+.search-controls { position:relative; padding:12px; border:1px solid var(--rule); background:var(--white); border-radius:6px; }
 .edition-control { display:flex; border:1px solid var(--pine); border-radius:4px; overflow:hidden; margin-bottom:12px; }
 .edition-control a { width:50%; display:grid; min-height:44px; place-items:center; text-decoration:none; font-weight:750; }
 .edition-control a + a { border-left:1px solid var(--pine); }
-.edition-control [aria-current] { background:var(--lime); }
+.edition-control [aria-current] { background:var(--lime); box-shadow:inset 0 -3px var(--pine); }
 .edition-control a:focus-visible { outline-offset:-4px; }
 .search-form label { display:block; font-weight:680; font-size:.875rem; margin-bottom:4px; }
 .search-line { display:flex; gap:8px; }
 .search-line input { width:100%; min-width:0; min-height:46px; padding:8px 10px; border:1px solid #637a69; background:var(--paper); border-radius:4px; color:var(--ink); }
 .search-line button,.button { min-height:44px; display:inline-flex; align-items:center; padding:8px 13px; background:var(--pine); color:var(--white); border:1px solid var(--pine); border-radius:4px; font-weight:700; text-decoration:none; }
-.search-progress { display:block; min-height:1.3em; font-size:.85rem; color:var(--muted); }
+.search-progress { position:absolute; top:100%; right:0; font-size:.85rem; color:var(--muted); }
 @media(min-width:730px) {
   .search-controls { display:grid; grid-template-columns:185px 1fr; gap:0 22px; align-items:end; }
   .edition-control { margin-bottom:0; }
-  .search-progress { grid-column:2; }
 }
-.section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:26px 0 10px; }
+.section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:20px 0 8px; }
 .section-heading h2 { margin:0; }
 .tag { display:inline-block; background:var(--wash); border:1px solid var(--rule); padding:3px 7px; border-radius:3px; white-space:nowrap; }
+.query-summary { display:flex; align-items:center; gap:12px; justify-content:space-between; margin:0; color:var(--muted); }
+.query-summary span { overflow-wrap:anywhere; }
+.query-summary a { flex:none; }
+.query-summary a,.notice a,.prose a,.disclosure a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  max-width:100%;
+}
+.footer a { min-width:44px; }
+.position { white-space:normal; max-width:11ch; text-align:center; }
 .notice { background:var(--wash); border-left:3px solid var(--pine); padding:14px; }
 .directory { padding:0; list-style:none; margin:0; border-top:1px solid var(--rule); }
 .directory li { border-bottom:1px solid var(--rule); }
@@ -88,24 +98,26 @@ h3 { font-size:1.12rem; }
 .chevron { font-size:1.35rem; line-height:1; }
 .pagination { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:16px; }
 .back { margin-top:8px; }
+.profile-overview { display:grid; gap:12px; margin-top:4px; }
 .identity {
-  margin-top:4px;
-  min-height:248px;
-  background-image:linear-gradient(180deg,#0a211bf5,#0a211bd9 48%,#0a211b12 92%),url('/football/stadium-mobile.webp');
-  background-position:center,64% 58%;
+  margin:0;
+  align-items:center;
+  min-height:172px;
+  background-image:linear-gradient(90deg,#0a211bf5,#0a211bdb 60%,#0a211b70),url('/football/stadium-mobile.webp');
+  background-position:center,center 60%;
 }
-@media(min-width:650px) {
-  .identity {
-    align-items:center;
-    background-image:linear-gradient(90deg,#0a211bf7 5%,#0a211bdd 44%,#0a211b30 73%,#0a211b0d 100%),url('/football/stadium.webp');
-    background-position:center,center 62%;
-  }
+@media(min-width:760px) {
+  .profile-overview { grid-template-columns:1fr 1fr; align-items:start; }
+  .identity { min-height:232px; background-position:center,center 62%; }
 }
-.rating { background:var(--lime); border:1px solid #9caf71; border-radius:6px; padding:clamp(15px,3vw,26px); }
+@media(min-width:1000px) {
+  .identity { background-image:linear-gradient(90deg,#0a211bf5,#0a211bdb 60%,#0a211b70),url('/football/stadium.webp'); }
+}
+.rating { background:var(--lime); border:1px solid #9caf71; border-radius:6px; padding:16px 16px 4px; }
 .rating-summary { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-block:12px; }
 .rating-summary > p { margin:0; }
 .score { font:750 clamp(1.25rem,4vw,2.2rem)/1 var(--mono); }
-.score strong { font-size:clamp(2.8rem,8vw,4rem); }
+.score strong { font-size:clamp(2.5rem,6vw,3.25rem); }
 .score span { font-size:.9rem; }
 .role-options { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
 .role-options a { display:inline-flex; min-height:44px; align-items:center; border:1px solid var(--pine); padding:4px 9px; border-radius:4px; text-decoration:none; }
@@ -120,15 +132,15 @@ summary { min-height:44px; align-content:center; font-weight:760; }
 .attribute-panel,.disclosure { border:1px solid var(--rule); border-radius:5px; background:var(--white); }
 .attribute-panel h3 { margin:0; padding:12px; background:var(--wash); }
 .stats { margin:0; }
-.stat { display:flex; justify-content:space-between; gap:6px; padding:6px 10px; border-top:1px solid #d9ded5; font-size:.85rem; }
-.stat dd { margin:0; font: .79rem/1.7 var(--mono); text-align:right; }
+.stat { display:flex; justify-content:space-between; gap:6px; padding:6px 10px; border-top:1px solid #d9ded5; font-size:.92rem; }
+.stat dd { margin:0; font: .875rem/1.55 var(--mono); text-align:right; }
 .disclosure { margin-block:8px; padding-inline:12px; }
 .disclosure[open] { padding-bottom:10px; }
 .footer { margin-block-start:42px; border-top:1px solid var(--rule); }
 .footer-inner { flex-wrap:wrap; padding-block:10px; color:var(--muted); font-size:.88rem; }
 .footer-inner p { margin:0; }
 .footer nav { display:flex; flex-wrap:wrap; gap:0 12px; }
-.prose { max-width:740px; margin-block:28px; }
+.prose { max-width:740px; margin-block:12px; }
 .prose section { border-top:1px solid var(--rule); padding-block:20px 4px; margin-top:18px; }
 .prose p { max-width:68ch; }
 .prose li { margin-block:5px; }

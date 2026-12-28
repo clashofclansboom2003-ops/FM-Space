@@ -51,9 +51,13 @@ export default async function Profile({params,searchParams}: Props) {
   const q = queryText(query.q);
   const page = Number(query.page);
   const safePage = Number.isInteger(page) && page >= 1 && page <= 250 ? page : 1;
+  const attributeGroups = role === 'GK'
+    ? ['Goalkeeping', 'Mental', 'Physical', 'Technical'] as const
+    : ['Technical', 'Mental', 'Physical', 'Goalkeeping'] as const;
   const observed = scope.coverage.filter(field => player.attributes[field] !== undefined).length;
   return <>
     <Link className="back" href={searchHref(scope.edition,q,safePage)}>← Back to search</Link>
+    <div className="profile-overview">
     <section className="hero identity">
       <div className="hero-content">
         <p className="eyebrow">FM27 {editionName[scope.edition]} · {scope.label}{demo && ' · Fictional profile'}</p>
@@ -68,12 +72,12 @@ export default async function Profile({params,searchParams}: Props) {
         <p className="score">{rating.value === null ? 'Insufficient data' : <><strong>{Math.round(rating.value)}</strong><span> / 100</span></>}</p>
         <p><strong>{role && roles[role]}</strong><br />{rating.coverage}% weighted coverage</p>
       </div> : <p>{player.positions.length ? 'Choose a position to calculate a rating.' : 'Insufficient data. No documented position is available.'}</p>}
-      {player.positions.length > 0 && <nav className="role-options" aria-label="Rating position">
+      {(player.positions.length > 1 || (!role && player.positions.length === 1)) && <nav className="role-options" aria-label="Rating position">
         {player.positions.map(position => {
           const params = new URLSearchParams({role:position});
           if (q) params.set('q',q);
           if (safePage > 1) params.set('page',String(safePage));
-          return <Link key={position} href={base+'?'+params} aria-current={role === position ? 'true' : undefined}>{roles[position]}</Link>;
+          return <Link key={position} scroll={false} href={base+'?'+params} aria-current={role === position ? 'true' : undefined}>{roles[position]}</Link>;
         })}
       </nav>}
       {rating && rating.value === null && <p className="rating-reason">
@@ -90,12 +94,13 @@ export default async function Profile({params,searchParams}: Props) {
         <Link href="/methodology">Read the scoring methodology</Link>
       </details>
     </section>
+    </div>
     {crossLink && <Link className="cross-link" href={crossLink}>View {editionName[scope.edition === 'pc' ? 'touch' : 'pc']} profile <span aria-hidden="true">↗</span></Link>}
     <section aria-labelledby="attributes">
       <div className="section-heading"><h2 id="attributes">Attributes</h2><span className="tag">Scale 1–20</span></div>
       <p className="muted">{observed} recorded · {scope.coverage.length} available in this catalog · {fields.length} candidate fields</p>
       <div className="attribute-grid">
-        {(['Technical','Mental','Physical','Goalkeeping'] as const).map(group =>
+        {attributeGroups.map(group =>
           <section className="attribute-panel" key={group}><h3>{group}</h3><AttributeList labels={groups[group]} player={player} scope={scope} /></section>)}
       </div>
       <details className="disclosure"><summary>Hidden attributes</summary><p>Internal numeric fields included only where documented and authorized.</p>
