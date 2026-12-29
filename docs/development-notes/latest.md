@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-29 — Published the [repository audit](../audits/audit.md) for revision `3b616d3`. Findings and verification limits are recorded in the report.
+
 - 2026-12-29 — Added `Evian.txt` as a simple text-file change for review.
 
 - 2026-12-29 — Set Ponytail full mode as the coding default and Caveman as the everyday reply default. Git checks still apply to repository work.

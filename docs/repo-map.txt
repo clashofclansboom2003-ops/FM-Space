@@ -140,13 +140,13 @@
 .agents/skills/token-efficiency/CORE.md
 .agents/skills/token-efficiency/SKILL.md
 .github/dependabot.yml
-.github/workflows/add-reanimate.yml
 .github/workflows/ci.yml
 .gitignore
 AGENTS.md
 README.md
 cloud-refresh-test.txt
 database/001_player_snapshots.sql
+docs/audits/audit.md
 docs/data-and-launch.md
 docs/development-notes/latest.md
 docs/repo-map.txt
