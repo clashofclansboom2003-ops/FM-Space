@@ -1,47 +1,63 @@
 ---
 name: design
-description: Create design alternatives by combining the repository's frontend-design guidance with Google Stitch. Use when the user asks for design ideas, visual alternatives, UI exploration, or Stitch designs.
-argument-hint: "[brief]"
+description: Turn the user's brief and the repository's frontend-design guidance into the strongest possible Google Stitch prompt, then generate the design through Stitch MCP. Use when the user asks for a design, UI concept, or Stitch screen.
+argument-hint: "design, UI, UX, interface, layout, wireframe, mockup, prototype, screen, component, design system, design tokens, typography, color palette, spacing, grid, hierarchy, navigation, responsive, accessibility, interaction, animation, dashboard, landing page, Stitch"
 ---
 
 # Design skill
 
-Use this skill when the user wants design exploration before implementation.
+Combine three things: the user's brief (what to make), the frontend-design skill (how to design it well), and Google Stitch (what generates it).
 
-## Required workflow
+## Workflow
 
-1. Read `.agents/skills/frontend-design/SKILL.md` in full before planning or prompting. Treat it as design guidance for this task, not as a file Stitch can access.
-2. Inspect the relevant local product context: screenshots, existing UI, design tokens, fonts, component structure, and nearby documentation. Use only the references needed for the brief.
-3. Turn the frontend-design guidance into the prompt itself. Include the concrete choices Stitch needs: subject matter, audience, visual identity, palette, typography, layout, hierarchy, spacing, structural devices, accessibility, responsive behavior, content, and explicit exclusions. Never tell Stitch to read the repository, a local skill, or files it cannot access.
-4. Keep the brief focused. Name the target surface, preserve the user's hard constraints, and make the design specific to the product instead of falling back to generic SaaS cards, gradients, shadows, or filler UI.
-5. Use Google Stitch through the MCP endpoint documented in `AGENTS.md`:
-   - Read `STITCH_API_KEY` from the environment; never print or expose it.
-   - POST JSON-RPC to `https://stitch.googleapis.com/mcp`.
-   - Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json`, and `Accept: application/json, text/event-stream`.
-   - Call `tools/list` before the first `tools/call` in a task.
-   - Use the Touchline Index project (`11324617814023282258`) unless the user names another Stitch project or asks for a new one.
-6. For three alternatives, make three independent Stitch generations. Use `generate_screen_from_text` for independent approaches, or `generate_variants` only when the user specifically wants variations of one existing screen. Do not use image generation as a substitute for Stitch.
-7. Make each alternative meaningfully different in layout, hierarchy, interaction model, or visual framing while preserving the product's identity and required content. Do not implement code or modify the website until the user selects a direction.
-8. Return the actual Stitch screenshots, screen titles/IDs, and the Stitch project location. Briefly describe the difference between the directions and ask the user to choose one.
+1. **Get the brief.** Use the user's request and any constraints from the conversation. If there is no brief, or a missing detail would substantially change the design, ask before continuing.
 
-## Stitch failure handling
+2. **Read `.agents/skills/frontend-design/SKILL.md` in full.** If it is missing or unreadable, stop and report it.
 
-If a Stitch call fails, stop and report the exact error with secrets redacted. Do not invent a design or silently fall back to another generator. If generation times out, follow Stitch's documented recovery: use `get_screen` periodically for the generated screen, up to ten checks at roughly thirty-second intervals, and do not retry the generation call.
+3. **Gather context.** Inspect only what the brief needs, such as existing UI, screenshots, design tokens, fonts, components, and docs.
 
-## Quality check before sending a prompt
+4. **Write the Stitch prompt.** Apply the frontend-design guidance to the user's brief. If they conflict, the brief wins. Include whatever is relevant:
+   - product, audience, and user goal
+   - target screen and device size
+   - required content and data
+   - visual identity, named palette, and typography
+   - layout, hierarchy, and spacing
+   - interaction, responsive, and accessibility needs
+   - things to avoid
 
-Confirm that the prompt:
+   Write out concrete decisions. Stitch cannot read the repository or local skills, so never refer it to them. Do not invent features or add generic filler.
 
-- contains the frontend-design decisions directly;
-- identifies the real product subject and user goal;
-- preserves the requested content and data;
-- uses intentional typography and a small named palette;
-- establishes hierarchy and layout before decoration;
-- avoids generic card grids and invented features unless requested;
-- includes desktop/mobile dimensions appropriate to the request;
-- states accessibility and responsive expectations where relevant; and
-- clearly says whether Stitch should create one screen or an independent alternative.
+5. **Check the prompt.** Confirm that every user requirement is in it, the design choices are specific to this product, and nothing contradicts the brief.
 
-## Scope boundary
+6. **Connect to Stitch.** Use the configured Stitch MCP server if one is available. Otherwise, use the endpoint in `AGENTS.md` (`https://stitch.googleapis.com/mcp`):
+   - Read `STITCH_API_KEY` from the environment. Never print or expose it.
+   - Send JSON-RPC by POST with `X-Goog-Api-Key`, `Content-Type: application/json`, and `Accept: application/json, text/event-stream`.
+   - Call `initialize`, then send `notifications/initialized`, then call `tools/list`. If a session ID or protocol version is returned, send it on later requests.
+   - Follow the tool schemas returned by `tools/list`.
+   - If the sandbox blocks network access, request approval.
 
-This skill produces design alternatives only. Wait for the user's selection before using an image-to-code or implementation workflow.
+7. **Choose the project.** Use the project the user names. If they don't name one, create a new project. For changes to an existing screen, stay in that screen's project.
+
+8. **Generate.** Call `list_screens` first to record existing screens. Then make one design with `generate_screen_from_text`, unless the user asks for more. For changes to an existing screen, use the matching edit or variant tool.
+
+9. **Return the result.** Show the Stitch screenshot, screen title and ID, project location, the exact prompt sent, any assumptions, and the run report.
+
+## Failures and skipped steps
+
+- Never skip a step silently. Do not claim a step was done unless it was.
+- If a call fails, do not invent a design or switch to another generator.
+- If generation times out, do not retry it. Call `list_screens` about every 30 seconds, up to 10 times, and compare with the earlier list to find the new screen. Then retrieve it with `get_screen`. If it never appears, stop.
+
+## Run report
+
+End every run with this report, including runs that stop early:
+
+- **Failed:** the step number, the action or tool attempted, the exact error (secrets redacted), and whether it was recovered.
+- **Skipped or partly done:** the step number, what was not done, why, and how it may affect the design.
+- **Skill issues:** any instruction that was unclear, wrong, or impossible to follow, with a suggested fix.
+
+Write "None" under any heading with nothing to report.
+
+## Scope
+
+Produce designs only. Do not implement code or change the website until the user approves a design and asks for implementation.
