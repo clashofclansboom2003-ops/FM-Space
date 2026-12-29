@@ -5,6 +5,20 @@ Mobile-first FM27 player database for PC and Touch. Next.js App Router, React, T
 ## Everyday replies
 
 Read and apply `.agents/skills/caveman/SKILL.md` by default for every casual exchange, quick question, small task reply and routine update. No trigger phrase needed. Answer first, keep the facts and use plain English.
+## Start of every task
+- Before other work, run `git status --short`.
+- Always run `git fetch origin main`, even when local changes or untracked files exist.
+- If fetching fails, report the exact error and stop. Do not claim the checkout is current.
+- Run `git merge --ff-only origin/main`.
+- Preserve all local changes and untracked files.
+- If the merge fails, report the exact blocker and stop. Never reset, delete, or overwrite local work to force synchronization.
+- The `work` branch is normal; stay on the current branch unless told otherwise.
+- After merging, compare `git rev-parse HEAD` with `git rev-parse origin/main`.
+- Only say the checkout matches the latest fetched `origin/main` if both hashes match.
+- If the hashes differ, report that clearly and stop before implementation work.
+- Report any remaining local changes separately; matching commit hashes does not mean the working tree is clean.
+- At the start of every task, report the repository path, current branch, fetch result, `git rev-parse HEAD`, and `git rev-parse origin/main`.
+- Do not claim the checkout is current unless the two commit hashes match.
 
 For major tasks, give as much detail as needed. Resume Caveman on the next routine reply unless the user requested normal mode or turned it off. Keep code, documentation and commits in standard prose.
 
@@ -22,6 +36,8 @@ Skip these Git steps for conversation alone.
 2. Stay on the current branch (`work` is normal). Even with local edits, run `git fetch origin main`, then `git merge --ff-only origin/main`. On either failure, stop and report the exact error with secrets removed. Preserve local and untracked files. Never force a sync.
 3. Compare `git rev-parse HEAD` and `git rev-parse origin/main`. If different, report both and stop. Only claim a match when equal. Report remaining local changes separately.
 4. Before implementation, read `docs/development-notes/latest.md`. For Next.js changes, read the relevant guide in `node_modules/next/dist/docs/`.
+5. At the start of every task, report the repository path, current branch, fetch result, `git rev-parse HEAD`, and `git rev-parse origin/main`. Do not claim the checkout is current unless the two commit hashes match.
+6. The local `work` branch is the normal working branch and tracks remote `origin/main`. When the user asks to commit and push, commit on the current `work` branch and use the configured upstream push so the commit is published to `origin/main`. After pushing, fetch again and verify that `git rev-parse origin/main` contains the new commit. Never claim a change reached `origin/main` unless the push succeeded.
 
 ## Repo map
 
