@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-29 — Added `Evian.txt` as a simple text-file change for review.
+
 - 2026-12-29 — Set Ponytail full mode as the coding default and Caveman as the everyday reply default. Git checks still apply to repository work.
 
 - 2026-12-29 — Installed the `ponytail` skill and MIT license from [SuperCodeAgents/ponytail-skill](https://github.com/SuperCodeAgents/ponytail-skill/tree/09c434ab73ca43761c5d8b0c5d341926c2fba710/skills/ponytail). Updated the skill table and file index. No runtime dependencies.
