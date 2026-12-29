@@ -1,59 +1,53 @@
-# Touchline Index: Agent Instructions
+# Touchline Index
 
-## Project
-Mobile-first player database for Football Manager 2027 (PC and Touch). Next.js App Router, React, TypeScript. Runs on fictional demo data unless configured otherwise. This repo has existing code; if your checkout looks empty, stop and say so.
+Mobile-first FM27 player database for PC and Touch. Next.js App Router, React, TypeScript. Treat demo data as fictional.
 
-## Where things are
-- `src/app/`: pages, routes, `layout.tsx`, `style.css`
-- `src/features/players/`: catalog, scoring, search, import schema
-- `src/server/`: data access (`pg`), fixtures, sitemap
-- `database/`, `scripts/import.mjs`: schema and import
-- `tests/`: unit and browser tests
-- `docs/data-and-launch.md`: data rules and launch
-- `docs/development-notes/latest.md`: handoff, read before implementation work
+## Before work
 
-## Start of every task
-- Before other work, run `git status --short`.
-- Always run `git fetch origin main`, even when local changes or untracked files exist.
-- If fetching fails, report the exact error and stop. Do not claim the checkout is current.
-- Run `git merge --ff-only origin/main`.
-- Preserve all local changes and untracked files.
-- If the merge fails, report the exact blocker and stop. Never reset, delete, or overwrite local work to force synchronization.
-- The `work` branch is normal; stay on the current branch unless told otherwise.
-- After merging, compare `git rev-parse HEAD` with `git rev-parse origin/main`.
-- Only say the checkout matches the latest fetched `origin/main` if both hashes match.
-- If the hashes differ, report that clearly and stop before implementation work.
-- Report any remaining local changes separately; matching commit hashes does not mean the working tree is clean.
+1. Run `git status --short`. If the checkout is empty, stop and report it.
+2. Stay on the current branch (`work` is normal). Even with local edits, run `git fetch origin main`, then `git merge --ff-only origin/main`. On either failure, stop and report the exact error with secrets removed. Preserve local and untracked files. Never force a sync.
+3. Compare `git rev-parse HEAD` and `git rev-parse origin/main`. If different, report both and stop. Only claim a match when equal. Report remaining local changes separately.
+4. Before implementation, read `docs/development-notes/latest.md`. For Next.js changes, read the relevant guide in `node_modules/next/dist/docs/`.
 
-## Commands
-- Requires Node 22.18 or newer
-- Install: `npm ci`
-- Check: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
-- Browser test: `npm run test:e2e` (needs the demo running on port 3000, and Chromium at `/usr/bin/chromium` or `CHROMIUM_PATH`)
-- `npm run dev` may add Next.js blocks to this file. Do not commit them unless asked.
+## Repo map
 
-## Next.js
-This version may differ from what you know. Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`.
+[Every tracked file](docs/repo-map.txt) has one exact path from the repo root. Search it by filename or folder. For new local files use `git ls-files --others --exclude-standard`.
 
-## UI
-- Styling is plain CSS in `src/app/style.css`. Tailwind is installed but not set up; do not add it unless asked.
-- For UI work, read `.agents/skills/frontend-design/SKILL.md`. No design essays or wireframes.
-- Keep it responsive and accessible on phone and iPad.
+| Task | Start here |
+| --- | --- |
+| Search and profiles | `src/app/page.tsx`, `src/app/players/[edition]/[update]/[id]/page.tsx` |
+| Info pages, shared UI, errors | `src/app/[info]/page.tsx`, `src/app/layout.tsx`, `src/app/style.css`, `src/app/error.tsx`, `src/app/not-found.tsx` |
+| Player logic | `src/features/players/` contains catalog, scoring, search, forms, charts, motion and import validation |
+| Postgres and demo data | `src/server/players.ts`, `src/server/fixtures.ts`, `src/features/players/demo-scouting.ts` |
+| Schema, import and launch | `database/001_player_snapshots.sql`, `scripts/import.mjs`, `docs/data-and-launch.md` |
+| SEO | `src/server/sitemap.ts`, `src/app/sitemap.xml/route.ts`, `src/app/player-sitemaps/[page]/route.ts`, `src/app/robots.ts` |
+| Media and visual references | `public/football/`, `public/fonts/`, `docs/screenshots/` |
+| Tests and tooling | `tests/*.test.mjs`, `tests/browser.mjs`, `package.json`, `next.config.ts`, `.github/workflows/` |
+
+## Skills
+
+Match the requested name or folder to its exact path. Read that file directly. Never choose by filename alone.
+
+| Skill name | Use | File |
+| --- | --- | --- |
+| `caveman` | Terse replies | `.agents/skills/caveman/SKILL.md` |
+| `frontend-design` | UI design | `.agents/skills/frontend-design/SKILL.md` |
+| `vercel-react-best-practices` | React performance (`react-best-practices`) | `.agents/skills/react-best-practices/SKILL.md` |
+| `reanimate` | Motion and visual references | `.agents/skills/reanimate/SKILL.md` |
+| `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
+| `token-efficiency` | Efficient context use | `.agents/skills/token-efficiency/SKILL.md` |
+
+For UI work, read `frontend-design`. Use plain CSS, keep phone and iPad layouts accessible and responsive, and skip design essays and wireframes. Leave Tailwind unconfigured unless asked.
 
 ## Google Stitch
-Stitch is a remote MCP server, not a repo folder or a skill.
-- Endpoint: `https://stitch.googleapis.com/mcp` (HTTP POST, JSON-RPC)
-- Headers: `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json`, `Accept: application/json, text/event-stream`
-- Call `tools/list` first, then `tools/call`
-- Project: Touchline Index, ID `11324617814023282258`
-- On failure, report the exact error without the key and stop. Do not invent a design.
 
-## Rules
-- Ask before database changes, new dependencies or overwriting data.
-- Keep PC and Touch data separate and keep old player snapshots.
-- Never present fictional or unverified data as real.
-- Never print or commit secrets.
-- Commit or push only when asked. Before committing, set the repo git identity to `clashofclansboom2003-ops` / `341032004+clashofclansboom2003-ops@users.noreply.github.com`.
-- After changes, update the handoff file.
-- Only claim checks passed if you ran them.
-- Keep replies short.
+Use remote MCP project Touchline Index (`11324617814023282258`). POST JSON-RPC to `https://stitch.googleapis.com/mcp`, calling `tools/list` before `tools/call`. Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`. On failure, stop and report the exact redacted error. Never invent a design.
+
+## Checks and handoff
+
+- Node 22.18+. Install with `npm ci`. Checks are `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`.
+- For `npm run test:e2e`, run the demo on port 3000 with Chromium at `/usr/bin/chromium` or set `CHROMIUM_PATH`.
+- Ask before database changes, new dependencies or data overwrites. Separate PC and Touch, retain snapshots and never present unverified or fictional data as real.
+- Never print or commit secrets. Commit or push only when asked. Set local Git identity to `clashofclansboom2003-ops` / `341032004+clashofclansboom2003-ops@users.noreply.github.com` before committing. Exclude Next.js additions to this file unless requested.
+- Update the handoff after changes. After staging file additions, moves or deletions, refresh the map from the root with `git ls-files > docs/repo-map.txt` and include it with the changes.
+- Keep replies short. Report only checks actually run.
