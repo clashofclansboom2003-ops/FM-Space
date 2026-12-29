@@ -1,3 +1,4 @@
+import {cards,matches,type Filter} from '../features/players/demo-scouting';
 import 'server-only';
 import pg from 'pg';
 import { editions, type Edition, type Player, type Snapshot } from '../features/players/catalog';
@@ -36,17 +37,18 @@ function summary(player: Player): Summary {
   return {id, name, club, nationality, positions, primary};
 }
 
-export async function searchPlayers(scope: Snapshot, query: string, page: number) {
+export async function searchPlayers(scope: Snapshot, query: string, page: number, filter?: Filter) {
   const key = normalize(query);
   const offset = (page - 1) * pageSize;
   let results: Summary[];
   if (demo) {
     results = demoPlayers[scope.edition].flatMap(player => {
-      const terms = [player.name, ...player.aliases].map(normalize);
+      if (!matches(cards[player.id],filter)) return [];
+      const terms = [player.name, ...player.aliases,player.club ?? 'Free agent'].map(normalize);
       const rank = terms.includes(key) ? 0 : terms.some(term => term.startsWith(key)) ? 1 :
         terms.some(term => term.includes(key)) ? 2 : 3;
       return rank < 3 ? [{player, rank, key:terms[0]}] : [];
-    }).sort((a,b) => a.rank - b.rank || a.key.localeCompare(b.key) || a.player.id.localeCompare(b.player.id))
+    }).sort((a,b) => a.rank - b.rank || (filter==='top' ? cards[b.player.id].ca-cards[a.player.id].ca : 0) || a.key.localeCompare(b.key) || a.player.id.localeCompare(b.player.id))
       .slice(offset, offset + pageSize + 1).map(item => summary(item.player));
   } else {
     const params = [scope.edition, scope.update, pageSize + 1, offset];

@@ -13,7 +13,7 @@ export default function Layout({children}: Readonly<{children:React.ReactNode}>)
     <a className="skip" href="#content">Skip to content</a>
     <header className="top"><div className="shell top-inner">
       <Link className="brand" href="/"><span className="mark" aria-hidden="true" />Touchline Index</Link>
-      <nav aria-label="Main"><Link href="/sources">Sources</Link></nav>
+      <nav aria-label="Main"><Link href="/">Search</Link><Link href="/sources">Sources</Link></nav>
     </div></header>
     <main className="shell" id="content">{children}</main>
     <footer className="footer"><div className="shell footer-inner">

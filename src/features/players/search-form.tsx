@@ -1,12 +1,13 @@
 'use client';
 
+import {filters,type Filter} from './demo-scouting';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useEffect, useRef, useTransition} from 'react';
 import { editions, editionName, type Edition } from './catalog';
 import { queryLimit, queryText, searchHref } from './search';
 
-export function SearchForm({edition, query, enabled}: {edition: Edition; query: string; enabled: boolean}) {
+export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolean;filter?:Filter;edition: Edition; query: string; enabled: boolean}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const input = useRef<HTMLInputElement>(null);
@@ -26,13 +27,13 @@ export function SearchForm({edition, query, enabled}: {edition: Edition; query: 
 
   function search(value: string) {
     clearTimeout(timer.current);
-    const url = searchHref(edition, queryText(value));
+    const url = searchHref(edition, queryText(value),1,filter);
     if (url !== location.pathname + location.search) startTransition(() => router.push(url, {scroll:false}));
   }
 
   return <div className="search-controls">
     <nav className="edition-control" aria-label="Edition">
-      {editions.map(option => <Link key={option} href={searchHref(option,query)} aria-current={edition === option ? 'page' : undefined}
+      {editions.map(option => <Link key={option} href={searchHref(option,query,1,filter)} aria-current={edition === option ? 'page' : undefined}
         onClick={() => {
           clearTimeout(timer.current);
           document.cookie = 'fm_edition=' + option + '; Path=/; Max-Age=31536000; SameSite=Lax' +
@@ -44,9 +45,10 @@ export function SearchForm({edition, query, enabled}: {edition: Edition; query: 
       search(input.current?.value ?? '');
     }}>
       <input type="hidden" name="edition" value={edition} />
-      <label htmlFor="player-search">Player name</label>
+      {filter && <input type="hidden" name="filter" value={filter} />}
+      <label className="sr-only" htmlFor="player-search">Player name</label>
       <div className="search-line">
-        <input ref={input} id="player-search" name="q" placeholder="Search by name or alias"
+        <input ref={input} id="player-search" name="q" placeholder={demo?'Name or club':'Name or alias'}
           defaultValue={query} maxLength={queryLimit} autoComplete="off" disabled={!enabled}
           onChange={event => {
             clearTimeout(timer.current);
@@ -56,6 +58,10 @@ export function SearchForm({edition, query, enabled}: {edition: Edition; query: 
         <button type="submit" disabled={!enabled}>Search</button>
       </div>
     </form>
+    {demo && <nav className="filters" aria-label="Quick filters">
+      {Object.entries(filters).map(([key,label])=><Link key={key} scroll={false} aria-current={filter===key?'true':undefined}
+        onClick={()=>clearTimeout(timer.current)} href={searchHref(edition,query,1,filter===key?undefined:key)}>{label}</Link>)}
+    </nav>}
     <span className="search-progress" role="status">{pending ? 'Searching…' : ''}</span>
   </div>;
 }

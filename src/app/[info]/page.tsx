@@ -73,7 +73,7 @@ export default async function Information({params}:Props) {
       <p>Lookup is free. The site has no accounts, save uploads, ads or public editing. {demo && 'The profiles and club names in this review are fictional.'}</p>
       <Link href="/sources">View the database sources</Link>
       <section><h2>Photography</h2>
-        <p>The photographs show football scenes. They are used as editorial backgrounds.</p>
+        <p>The search scene and fictional player portraits are AI-generated. Demo ages and ability ratings are fictional. Current ability (CA) and potential ability (PA) use a 1–200 scale. They do not affect role scoring.</p>
         <ul>
           <li>Touchline photograph by <a href="https://unsplash.com/photos/AWdCgDDedH0">Emilio Garcia</a></li>
           <li>Stadium photograph by <a href="https://unsplash.com/photos/DOicNPBVSHs">Alex Simpson</a></li>

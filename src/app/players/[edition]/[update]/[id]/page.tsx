@@ -1,3 +1,5 @@
+import {Charts} from '../../../../../features/players/charts';
+import {cards,portrait,readFilter} from '../../../../../features/players/demo-scouting';
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
@@ -30,19 +32,28 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
 }
 
 function AttributeList({labels,player,scope}: {labels:readonly Field[];player:Player;scope:Snapshot}) {
-  return <dl className="stats">{labels.map(label => {
-    const value = player.attributes[label];
-    const available = scope.coverage.includes(label);
-    return <div className="stat" key={label}><dt>{label}</dt><dd>{value === undefined
-      ? <span className="muted">{available ? 'Unknown' : 'Unavailable'}</span>
-      : <><strong>{value}</strong><span className="muted"> / 20</span></>}</dd></div>;
-  })}</dl>;
+  const recorded=labels.filter(label=>player.attributes[label]!==undefined);
+  const missing=labels.filter(label=>player.attributes[label]===undefined);
+  return <>
+    <dl className="stats">{recorded.map(label=>{
+      const value=player.attributes[label]!;
+      return <div className="stat" key={label}><dt>{label}</dt><dd>
+        <strong className={value>=15?"high":value>=11?"mid":value>=6?"low":"muted"}>{value}</strong><span className="sr-only"> / 20</span>
+      </dd></div>;
+    })}</dl>
+    {missing.length>0 && <details><summary>{missing.length} unrecorded</summary>
+      <dl className="stats">{missing.map(label=><div className="stat" key={label}><dt>{label}</dt>
+        <dd className="muted">{scope.coverage.includes(label)?'Unknown':'Unavailable'}</dd></div>)}</dl>
+    </details>}
+  </>;
 }
 
 export default async function Profile({params,searchParams}: Props) {
   const {edition,update,id} = await params;
   const {scope,player} = await lookup(edition,update,id);
   const query = await searchParams;
+  const filter=demo ? readFilter(query.filter) : undefined;
+  const card=demo ? cards[player.id] : undefined;
   const requestedRole = typeof query.role === 'string' ? query.role as Role : undefined;
   const role = requestedRole && player.positions.includes(requestedRole) ? requestedRole : player.primary;
   const rating = role ? score(role,player.attributes) : undefined;
@@ -56,16 +67,20 @@ export default async function Profile({params,searchParams}: Props) {
     : ['Technical', 'Mental', 'Physical', 'Goalkeeping'] as const;
   const observed = scope.coverage.filter(field => player.attributes[field] !== undefined).length;
   return <>
-    <Link className="back" href={searchHref(scope.edition,q,safePage)}>← Back to search</Link>
-    <div className="profile-overview">
+    <Link className="back" href={searchHref(scope.edition,q,safePage,filter)}>← Back to search</Link>
+
     <section className="hero identity">
+      {card?.portrait!==undefined && <div className="portrait" style={portrait(card.portrait)} />}
       <div className="hero-content">
-        <p className="eyebrow">FM27 {editionName[scope.edition]} · {scope.label}{demo && ' · Fictional profile'}</p>
+        <p className="eyebrow">{card?.free?'Free agent':player.club ?? 'Club unknown'} · {player.nationality ?? 'Nationality unknown'}</p>
         <h1>{player.name}</h1>
-        <p>{player.club ?? 'Club unknown'} · {player.nationality ?? 'Nationality unknown'}</p>
-        <p>{player.positions.length ? player.positions.map(position => roles[position]).join(' / ') : 'Position unknown'}</p>
+
+        <p>{player.positions.length ? player.positions.map(position => roles[position]).join(' / ') : 'Position unknown'}{card && ' · Age '+card.age}</p>
+        {card && <p className="ability">CA <b>{card.ca}</b> PA <b>{card.pa}</b></p>}
       </div>
     </section>
+    <div className="context"><span>FM27 {editionName[scope.edition]} · {scope.label}{demo && ' · Fictional profile'}</span>
+    {crossLink && <Link href={crossLink}>View {scope.edition === 'pc' ? 'Touch' : 'PC'} profile</Link>}</div>
     <section className="rating" aria-labelledby="rating-title">
       <h2 id="rating-title">Role suitability</h2>
       {rating ? <div className="rating-summary">
@@ -75,6 +90,7 @@ export default async function Profile({params,searchParams}: Props) {
       {(player.positions.length > 1 || (!role && player.positions.length === 1)) && <nav className="role-options" aria-label="Rating position">
         {player.positions.map(position => {
           const params = new URLSearchParams({role:position});
+          if(filter) params.set('filter',filter);
           if (q) params.set('q',q);
           if (safePage > 1) params.set('page',String(safePage));
           return <Link key={position} scroll={false} href={base+'?'+params} aria-current={role === position ? 'true' : undefined}>{roles[position]}</Link>;
@@ -94,15 +110,15 @@ export default async function Profile({params,searchParams}: Props) {
         <Link href="/methodology">Read the scoring methodology</Link>
       </details>
     </section>
-    </div>
-    {crossLink && <Link className="cross-link" href={crossLink}>View {editionName[scope.edition === 'pc' ? 'touch' : 'pc']} profile <span aria-hidden="true">↗</span></Link>}
     <section aria-labelledby="attributes">
       <div className="section-heading"><h2 id="attributes">Attributes</h2><span className="tag">Scale 1–20</span></div>
       <p className="muted">{observed} recorded · {scope.coverage.length} available in this catalog · {fields.length} candidate fields</p>
       <div className="attribute-grid">
-        {attributeGroups.map(group =>
+        {attributeGroups.slice(0,3).map(group =>
           <section className="attribute-panel" key={group}><h3>{group}</h3><AttributeList labels={groups[group]} player={player} scope={scope} /></section>)}
+        <Charts player={player} role={role}/>
       </div>
+      <details className="disclosure"><summary>{attributeGroups[3]}</summary><AttributeList labels={groups[attributeGroups[3]]} player={player} scope={scope} /></details>
       <details className="disclosure"><summary>Hidden attributes</summary><p>Internal numeric fields included only where documented and authorized.</p>
         <AttributeList labels={groups['Hidden attributes']} player={player} scope={scope} />
       </details>
@@ -112,7 +128,7 @@ export default async function Profile({params,searchParams}: Props) {
           <dd>{player.personality?.[label] !== undefined ? player.personality[label] + ' / 20' : scope.personalityCoverage.includes(label) ? 'Unknown' : 'Unavailable'}</dd></div>)}</dl>
       </details>
       <details className="disclosure"><summary>Media descriptions</summary><p>{player.media ?? (scope.mediaAllowed ? 'No media description recorded.' : 'Media descriptions are unavailable in this snapshot.')}</p></details>
-      <details className="disclosure"><summary>Potential ability</summary><p>{player.potential
+      <details className="disclosure"><summary>Potential ability</summary><p>{card ? card.pa+" on a 1–200 scale (fictional demo)." : player.potential
         ? `${player.potential.value} on a ${player.potential.min}–${player.potential.max} scale.`
         : scope.potentialAllowed ? 'Unknown' : 'Unavailable'}</p></details>
       <details className="disclosure"><summary>Snapshot provenance</summary>
