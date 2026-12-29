@@ -1,4 +1,5 @@
 .agents/skills/caveman/SKILL.md
+.agents/skills/design/SKILL.md
 .agents/skills/frontend-design/LICENSE.txt
 .agents/skills/frontend-design/SKILL.md
 .agents/skills/ponytail/LICENSE
