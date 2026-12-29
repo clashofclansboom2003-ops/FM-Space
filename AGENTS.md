@@ -2,7 +2,21 @@
 
 Mobile-first FM27 player database for PC and Touch. Next.js App Router, React, TypeScript. Treat demo data as fictional.
 
-## Before work
+## Everyday replies
+
+Read and apply `.agents/skills/caveman/SKILL.md` by default for every casual exchange, quick question, small task reply and routine update. No trigger phrase needed. Answer first, keep the facts and use plain English.
+
+For major tasks, give as much detail as needed. Resume Caveman on the next routine reply unless the user requested normal mode or turned it off. Keep code, documentation and commits in standard prose.
+
+## Coding philosophy
+
+Always read and apply `.agents/skills/ponytail/SKILL.md` in full mode for every coding task unless explicitly instructed otherwise.
+
+Preserve functionality, security, accessibility and correctness. Simplify implementation without reducing feature quality or completeness.
+
+## Before repository work
+
+Skip these Git steps for conversation alone.
 
 1. Run `git status --short`. If the checkout is empty, stop and report it.
 2. Stay on the current branch (`work` is normal). Even with local edits, run `git fetch origin main`, then `git merge --ff-only origin/main`. On either failure, stop and report the exact error with secrets removed. Preserve local and untracked files. Never force a sync.
@@ -24,15 +38,13 @@ Mobile-first FM27 player database for PC and Touch. Next.js App Router, React, T
 | Media and visual references | `public/football/`, `public/fonts/`, `docs/screenshots/` |
 | Tests and tooling | `tests/*.test.mjs`, `tests/browser.mjs`, `package.json`, `next.config.ts`, `.github/workflows/` |
 
-## Skills
+## Other skills
 
 Match the requested name or folder to its exact path. Read that file directly. Never choose by filename alone.
 
 | Skill name | Use | File |
 | --- | --- | --- |
-| `caveman` | Terse replies | `.agents/skills/caveman/SKILL.md` |
 | `frontend-design` | UI design | `.agents/skills/frontend-design/SKILL.md` |
-| `ponytail` | Simplify code and avoid unnecessary complexity | `.agents/skills/ponytail/SKILL.md` |
 | `vercel-react-best-practices` | React performance (`react-best-practices`) | `.agents/skills/react-best-practices/SKILL.md` |
 | `reanimate` | Motion and visual references | `.agents/skills/reanimate/SKILL.md` |
 | `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
