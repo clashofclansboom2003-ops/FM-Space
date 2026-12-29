@@ -19,7 +19,7 @@ export function Charts({player,role}:{player:Player;role?:Role}){
         <polygon points={stats.map(([,v],i)=>point(i,v).join(',')).join(' ')} className="shape"/>
         {stats.map(([name],i)=><text key={name} x={point(i,23)[0]} y={point(i,23)[1]+5}>{i+1}</text>)}
       </svg>
-      <ol>{stats.map(([name,v])=><li key={name}>{name} <b>{v}</b></li>)}</ol>
+      <ol>{stats.map(([name,v])=><li key={name}><span>{name} <b>{v}</b></span></li>)}</ol>
     </section>}
     {player.positions.length>0 && <section><h3>Position map</h3>
       <svg viewBox="0 0 180 220" aria-hidden="true">

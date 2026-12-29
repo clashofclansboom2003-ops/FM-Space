@@ -74,6 +74,26 @@ try {
     console.log(name+': search, Back, preference, mapping, rating, 404, missing data, keyboard and axe passed');
     await context.close();
   }
+  const tablet=await browser.newPage({viewport:{width:1280,height:960},reducedMotion:'no-preference'});
+  await tablet.goto(origin+'/?edition=pc');
+  assert.ok((await tablet.locator('.results').boundingBox()).width<=920);
+  const movie=tablet.locator('.stadium video');
+  await tablet.waitForFunction(()=>document.querySelector('.stadium video').currentTime>0);
+  assert.equal(await movie.evaluate(video=>video.loop),false);
+  await movie.evaluate(video=>{video.currentTime=video.duration-0.25;});
+  const replay=tablet.getByRole('button',{name:'Replay stadium video'});
+  await replay.waitFor();
+  assert.ok(await movie.evaluate(video=>video.ended && video.paused));
+  await replay.click();
+  await tablet.waitForFunction(()=>document.querySelector('.stadium video').currentTime<2);
+  await tablet.getByRole('link',{name:/Abena Mensah/}).click();
+  const values=tablet.locator('.charts ol b');
+  await values.first().waitFor();
+  const ends=await values.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().right));
+  assert.ok(ends.length>1 && Math.max(...ends)-Math.min(...ends)<1,'Radar scores must align');
+  await tablet.close();
+  console.log('Compact directory, single-play video, replay and aligned radar scores passed');
+
   const context=await browser.newContext({javaScriptEnabled:false});
   const page=await context.newPage();
   await page.goto(origin+'/?edition=pc');

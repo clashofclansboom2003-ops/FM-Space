@@ -32,12 +32,11 @@ main{min-height:75vh}
 .footer nav,.role-options,.context,.section-heading{flex-wrap:wrap}
 .hero-search{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:clamp(310px,27vw,390px);gap:16px}
 .stadium{position:absolute;z-index:-1;inset:0 calc((100% - 100vw)/2);background:#08203d;overflow:hidden}
-.ball{position:absolute;inset:0 0 0 24%;background:url(/football/ball.jpg) 70% 59%/cover;transform-origin:77% 64%;animation:drift 18s ease-in-out infinite}
-@keyframes drift{50%{transform:scale(1.04)}}
-.paused{animation-play-state:paused}
+.ball{position:absolute;right:0;top:0;width:53%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 17%)}
+@media(min-width:1500px){.ball{object-fit:contain;object-position:left center;mask-image:linear-gradient(90deg,transparent,#000 115px,#000 620px,transparent 702px)}}
 .stadium:after,.identity:after,.prose h1:after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/football/honey-desktop.svg) center/100% 100% no-repeat,linear-gradient(96deg,#08203d 33%,#08203dfa 39%,#08203dd6 46%,#08203d69 53%,#08203d17 61%,transparent 68%)}
 .stadium button{position:absolute;z-index:1;right:var(--edge);top:14px;font-size:12px;padding:7px 12px;background:#011936de;border:1px solid #557186;border-radius:4px}
-@media(prefers-reduced-motion:reduce){.ball{animation:none}.stadium button{display:none}}
+
 .search-controls{display:grid;width:min(35vw,450px);gap:10px;font-size:13px}
 .filters{display:grid;grid-template-columns:auto auto auto auto}
 .filters a,.edition-control a,.role-options a,.button,.search-line button{justify-content:center;background:#102d48;border:1px solid #48657c;color:var(--ink);border-radius:4px;padding:6px 12px;text-decoration:none;white-space:nowrap}
@@ -53,21 +52,22 @@ main{min-height:75vh}
 .query-summary,.notice,.prose,.name,.hero-content,.rating,.stat,.disclosure{overflow-wrap:anywhere}
 .query-summary{margin-bottom:12px}
 .query-summary a{flex:none}
+.hero-search+section{max-width:920px;margin-inline:auto}
 .results,.attribute-panel,.charts section,.rating,.disclosure,.notice{border:1px solid var(--line);border-radius:4px;background:var(--card)}
 .directory{list-style:none;padding:0;margin:0}
-.player-row,.columns{display:grid;grid-template-columns:1.15fr 1fr .65fr 52px 62px 62px 1fr;padding:8px 16px}
+.player-row,.columns{display:grid;grid-template-columns:1.28fr 1.12fr .58fr 38px 46px 46px 1fr;padding:5px 12px}
 .imported :is(.player-row,.columns){grid-template-columns:1.2fr 1fr 1fr}
 .columns{background:#061e37}
 .player-row{border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:14px var(--mono)}
 .player-row:hover{background:#133752}
 .player-row>.wide,.name{font-family:Jakarta,sans-serif}
-.name{display:flex;align-items:center;gap:12px}
+.name{display:flex;align-items:center;gap:9px}
 .name small{display:none}
-.face,.initials{width:36px;height:36px;border:1px solid #41617a;border-radius:4px;display:grid;place-items:center;flex:none;color:var(--cyan)}
+.face,.initials{width:32px;height:32px;border:1px solid #41617a;border-radius:4px;display:grid;place-items:center;flex:none;color:var(--cyan)}
 .face,.portrait{background-image:url(/football/squad.webp);background-size:300% 300%}
 .player-row>span:not(.name,.wide),.columns>span:nth-child(n+4){text-align:right}
 .pa,.growth,.score strong{color:var(--cyan)}
-.growth{display:flex;align-items:center;gap:12px;margin-left:22px}
+.growth{display:flex;align-items:center;gap:8px;margin-left:10px}
 .growth i{height:6px;flex:1;border-radius:2px}
 .pagination{margin-top:16px;justify-content:center}
 .identity,.prose h1{position:relative;isolation:isolate;background:#08203d url(/football/stadium.webp) center/cover;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);display:flex;align-items:center;padding:26px 32px;min-height:clamp(220px,21vw,260px)}
@@ -97,7 +97,8 @@ summary{display:list-item;min-height:44px;padding-block:11px;color:var(--cyan);f
 .charts text{fill:white;stroke:none;text-anchor:middle;font:13px var(--mono)}
 .charts .shape{fill:#8af3ff33;stroke:var(--cyan);stroke-width:2}
 .charts ol{margin:8px 0 0;padding-left:22px}
-.charts b{float:right;color:var(--cyan)}
+.charts li>span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:24px}
+.charts b{color:var(--cyan);font-variant-numeric:tabular-nums;text-align:right}
 .charts p{text-align:center}
 .disclosure{margin-top:8px;padding-inline:16px}
 .disclosure[open]{padding-bottom:12px}
@@ -108,7 +109,7 @@ summary{display:list-item;min-height:44px;padding-block:11px;color:var(--cyan);f
 .prose section{border-top:1px solid var(--line);padding-top:18px}
 @media(max-width:1050px){
  .growth{display:none}
- .columns,.player-row{grid-template-columns:1.2fr 1fr .7fr 40px 44px 44px}
+ .columns,.player-row{grid-template-columns:1.25fr 1fr .55fr 38px 44px 44px}
  .attribute-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .charts{grid-column:1/-1;grid-template-columns:1fr 1fr}
  .filters{grid-template-columns:1fr 1fr}
@@ -123,7 +124,7 @@ summary{display:list-item;min-height:44px;padding-block:11px;color:var(--cyan);f
  .hero-search{min-height:0;gap:12px;--height:clamp(150px,42vw,202px)}
  .stadium{height:var(--height)}
  .stadium button{right:10px;top:8px;padding:5px 8px}
- .ball{left:17%;width:86%;background-image:url(/football/ball-mobile.jpg);background-position:68% center}
+
  .stadium:after,.identity:after,.prose h1:after{background-image:url(/football/honey-mobile.svg),linear-gradient(96deg,#08203d 33%,#08203dfa 39%,#08203dd6 46%,#08203d69 53%,#08203d17 61%,transparent 68%)}
  .hero-search h1{height:var(--height);display:flex;align-items:center;width:min-content;font-size:clamp(32px,9.6vw,46px);line-height:1}
  .search-controls{width:100%;gap:8px;font-size:12px}
@@ -134,7 +135,7 @@ summary{display:list-item;min-height:44px;padding-block:11px;color:var(--cyan);f
  .section-heading{margin-top:16px;gap:2px}
  .hero-search+section .section-heading{display:block;margin:18px 0 8px}
  .section-heading h2{font-size:21px}
- .columns,.player-row{grid-template-columns:minmax(0,1fr) 26px 32px 32px;padding:8px;gap:7px}
+ .columns,.player-row{grid-template-columns:minmax(0,1fr) 26px 32px 32px;padding:6px 8px;gap:7px}
  .wide{display:none}
  .name small{display:block;font-size:11px;line-height:1.45;padding-top:3px}
  .name{gap:8px;font-size:13px}
