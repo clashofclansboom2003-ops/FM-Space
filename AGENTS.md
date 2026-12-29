@@ -13,9 +13,14 @@ Mobile-first player database for Football Manager 2027 (PC and Touch). Next.js A
 - `docs/development-notes/latest.md`: handoff, read first
 
 ## Commands
+- Requires Node 22.18 or newer
 - Install: `npm ci`
 - Check: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
-- Browser test: `npm run test:e2e` (needs the demo running on port 3000 and Chromium)
+- Browser test: `npm run test:e2e` (needs the demo running on port 3000, and Chromium at `/usr/bin/chromium` or `CHROMIUM_PATH`)
+- `npm run dev` may add Next.js blocks to this file. Do not commit them unless asked.
+
+## Next.js
+This version may differ from what you know. Before writing Next.js code, read the relevant guide in `node_modules/next/dist/docs/`.
 
 ## UI
 - Styling is plain CSS in `src/app/style.css`. Tailwind is installed but not set up; do not add it unless asked.
