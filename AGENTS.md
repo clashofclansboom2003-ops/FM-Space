@@ -10,12 +10,20 @@ Mobile-first player database for Football Manager 2027 (PC and Touch). Next.js A
 - `database/`, `scripts/import.mjs`: schema and import
 - `tests/`: unit and browser tests
 - `docs/data-and-launch.md`: data rules and launch
-- `docs/development-notes/latest.md`: handoff, read first
+- `docs/development-notes/latest.md`: handoff, read before implementation work
 
 ## Start of every task
-- Before other work, run `git status --short`. If clean, run `git fetch origin main`, then `git merge --ff-only FETCH_HEAD`.
-- The `work` branch is normal; stay on it unless told otherwise.
-- If there are uncommitted changes, skip the update and say so. If it fails, report the error and stop.
+- Before other work, run `git status --short`.
+- Always run `git fetch origin main`, even when local changes or untracked files exist.
+- If fetching fails, report the exact error and stop. Do not claim the checkout is current.
+- Run `git merge --ff-only origin/main`.
+- Preserve all local changes and untracked files.
+- If the merge fails, report the exact blocker and stop. Never reset, delete, or overwrite local work to force synchronization.
+- The `work` branch is normal; stay on the current branch unless told otherwise.
+- After merging, compare `git rev-parse HEAD` with `git rev-parse origin/main`.
+- Only say the checkout matches the latest fetched `origin/main` if both hashes match.
+- If the hashes differ, report that clearly and stop before implementation work.
+- Report any remaining local changes separately; matching commit hashes does not mean the working tree is clean.
 
 ## Commands
 - Requires Node 22.18 or newer
