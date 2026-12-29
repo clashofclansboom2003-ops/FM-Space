@@ -1,3 +1,4 @@
+.agents/skills/audit/SKILL.md
 .agents/skills/caveman/SKILL.md
 .agents/skills/design/SKILL.md
 .agents/skills/frontend-design/LICENSE.txt

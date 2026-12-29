@@ -65,6 +65,7 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | `reanimate` | Motion and visual references | `.agents/skills/reanimate/SKILL.md` |
 | `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
 | `token-efficiency` | Efficient context use | `.agents/skills/token-efficiency/SKILL.md` |
+| `audit` | Evidence-based repository audit | `.agents/skills/audit/SKILL.md` |
 
 For UI work, read `frontend-design`. Use plain CSS, keep phone and iPad layouts accessible and responsive, and skip design essays and wireframes. Leave Tailwind unconfigured unless asked.
 
