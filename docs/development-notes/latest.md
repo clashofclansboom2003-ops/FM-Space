@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-29 — Installed the `ponytail` skill and MIT license from [SuperCodeAgents/ponytail-skill](https://github.com/SuperCodeAgents/ponytail-skill/tree/09c434ab73ca43761c5d8b0c5d341926c2fba710/skills/ponytail). Updated the skill table and file index. No runtime dependencies.
+
 - 2026-12-29 — Added the full tracked file index in `docs/repo-map.txt` and skill name lookup in `AGENTS.md`. The React skill declares `vercel-react-best-practices`. All six skill paths and the existing Git sync rules are unchanged.
 
 - Base `main` contained the uploaded Next.js dependency manifest and `AGENTS (1).md`. Its referenced README, Touch reference, local skills and prior handoff were absent. This branch keeps Next.js App Router and TypeScript and adds a server-only Postgres adapter. The initial Supabase client dependencies are left intact.

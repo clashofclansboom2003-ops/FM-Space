@@ -32,6 +32,7 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | --- | --- | --- |
 | `caveman` | Terse replies | `.agents/skills/caveman/SKILL.md` |
 | `frontend-design` | UI design | `.agents/skills/frontend-design/SKILL.md` |
+| `ponytail` | Simplify code and avoid unnecessary complexity | `.agents/skills/ponytail/SKILL.md` |
 | `vercel-react-best-practices` | React performance (`react-best-practices`) | `.agents/skills/react-best-practices/SKILL.md` |
 | `reanimate` | Motion and visual references | `.agents/skills/reanimate/SKILL.md` |
 | `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
