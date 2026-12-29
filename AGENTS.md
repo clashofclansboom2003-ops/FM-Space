@@ -12,6 +12,11 @@ Mobile-first player database for Football Manager 2027 (PC and Touch). Next.js A
 - `docs/data-and-launch.md`: data rules and launch
 - `docs/development-notes/latest.md`: handoff, read first
 
+## Start of every task
+- Before other work, run `git status --short`. If clean, run `git fetch origin main`, then `git merge --ff-only FETCH_HEAD`.
+- The `work` branch is normal; stay on it unless told otherwise.
+- If there are uncommitted changes, skip the update and say so. If it fails, report the error and stop.
+
 ## Commands
 - Requires Node 22.18 or newer
 - Install: `npm ci`
