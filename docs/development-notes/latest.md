@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- The root `AGENTS.md` gives new FM Space V2 Codex chats a first-turn check against `origin/main` and asks them to report the verified commit time in UTC.
+
 - Base `main` contained the uploaded Next.js dependency manifest and `AGENTS (1).md`. Its referenced README, Touch reference, local skills and prior handoff were absent. This branch keeps Next.js App Router and TypeScript and adds a server-only Postgres adapter. The initial Supabase client dependencies are left intact.
 - Google Stitch project [Touchline Index](https://stitch.withgoogle.com/projects/11324617814023282258) contains the phone search, player dossier and methodology/source designs. Reviewed each generated HTML export and adapted the layouts to native controls, system fonts, responsive detail grids and server-rendered results. Project access is controlled by the design owner's Google account.
 - `npm run lint`, `npm run typecheck`, `npm test` (10 checks), `npm run build` and `npm run test:e2e` passed. Playwright used Chromium touch/viewport emulation at 390×844, 820×1180 and 1180×820. Tested keyboard focus and disclosure, axe WCAG A/AA checks on the search and profile, Back restoration, edition isolation, preferences, alias matching, missing goalkeeper data, a verified demo match, unsupported/stale profile URLs, and GET search with JavaScript disabled.

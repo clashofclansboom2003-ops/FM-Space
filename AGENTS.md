@@ -1,5 +1,11 @@
 # Touchline Index: Agent Instructions
 
+## First turn in FM Space V2
+
+For each new FM Space V2 Codex Cloud chat, before working on the first request, fetch GitHub `main` with `git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main`. If the checkout is behind, fast-forward only if the worktree is clean and `HEAD` is an ancestor of the fetched commit. Preserve local edits and commits. Verify that `HEAD` matches `refs/remotes/origin/main` before reporting success.
+
+In the first reply, report the verified commit's committer date and time in UTC, followed by its short SHA. Get those values with `LC_ALL=C TZ=UTC git show -s --format='%cd (%h)' --date='format-local:%d %B %Y at %H:%M:%S UTC' HEAD`. If fetching or verification fails, tell the user why and avoid calling the checkout current. If the environment's Start skill already verified the checkout in this chat, reuse that result.
+
 ## Project
 Mobile-first player database for Football Manager 2027 (PC and Touch). Next.js App Router, React, TypeScript. Runs on fictional demo data unless configured otherwise. This repo has existing code; if your checkout looks empty, stop and say so.
 
