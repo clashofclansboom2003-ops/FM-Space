@@ -139,7 +139,9 @@
 .agents/skills/supabase-postgres-best-practices/references/security-rls-performance.md
 .agents/skills/token-efficiency/CORE.md
 .agents/skills/token-efficiency/SKILL.md
+.github/dependabot.yml
 .github/workflows/add-reanimate.yml
+.github/workflows/ci.yml
 .gitignore
 AGENTS.md
 README.md
