@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-30 — Added the [Blackpool side-business summary](../blackpool-side-business-summary.pdf), a six-page PDF covering 50 offers and three first-week sales plans.
+
 - 2026-12-29 — Published the [repository audit](../audits/audit.md) for revision `3b616d3`. Findings and verification limits are recorded in the report.
 
 - 2026-12-29 — Added `Evian.txt` as a simple text-file change for review.

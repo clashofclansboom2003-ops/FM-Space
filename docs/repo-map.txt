@@ -147,6 +147,7 @@ README.md
 cloud-refresh-test.txt
 database/001_player_snapshots.sql
 docs/audits/audit.md
+docs/blackpool-side-business-summary.pdf
 docs/data-and-launch.md
 docs/development-notes/latest.md
 docs/repo-map.txt
