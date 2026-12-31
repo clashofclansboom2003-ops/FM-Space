@@ -156,6 +156,7 @@ docs/screenshots/ipad-portrait-search.png
 docs/screenshots/phone-profile.png
 docs/screenshots/phone-search.png
 eslint.config.mjs
+example.txt
 next.config.ts
 package-lock.json
 package.json
