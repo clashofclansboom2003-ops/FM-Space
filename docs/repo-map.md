@@ -21,9 +21,16 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 Every item below is an exact path from the repository root. Sections are collapsed for easier browsing.
 
 <details>
-<summary>Agent skills and their resources (495 files)</summary>
+<summary>Agent skills and their resources (502 files)</summary>
 
 - `.agents/skills/caveman/SKILL.md`
+- `.agents/skills/design-effects-skill/README.md`
+- `.agents/skills/design-effects-skill/SKILL.md`
+- `.agents/skills/design-effects-skill/assets/banner.png`
+- `.agents/skills/design-effects-skill/assets/banner.svg`
+- `.agents/skills/design-effects-skill/examples/banner.html`
+- `.agents/skills/design-effects-skill/examples/glass-card.html`
+- `.agents/skills/design-effects-skill/plugin.json`
 - `.agents/skills/impeccable/SKILL.md`
 - `.agents/skills/impeccable/agents/impeccable_asset_producer.toml`
 - `.agents/skills/impeccable/agents/impeccable_documenter.toml`
