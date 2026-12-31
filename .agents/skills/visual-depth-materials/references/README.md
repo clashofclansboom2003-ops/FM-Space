@@ -4,6 +4,14 @@ This is the project-local visual reference set for depth and material effects in
 
 The images in [`images/`](images/) are real files downloaded from online sources. They include actual UI demonstrations and real-world photographs, not diagrams made for this skill. Open them from the Cloud workspace; do not rely on an external image resolving during a future task. [`sources.md`](sources.md) records each image's source, creator or project, and license.
 
+## Collection standard
+
+Treat each specific visual technique or subtype as its own collection (for example, contact shadow, cast shadow, ambient occlusion, inset shadow, frosted glass, or water reflection). A broad guide is not a single collection. Each technique needs **at least 10 distinct, verified image files**: aim for five real-world examples and five real website/interface examples where both exist. For a technique that is inherently digital, collect 10 varied examples from actual interfaces and note why physical examples do not apply. Do not count one contact sheet as multiple images or pad the count with near-duplicates. Open every saved file and confirm the intended effect is plainly visible. Save each image locally and record its precise source and creator/project. A blocked or unhelpful search method means switch methods or sources and continue; it does not mean the collection is finished.
+
+## Full source context
+
+The complete bundled upstream repositories and the rules for resolving differences are documented in [`upstream/README.md`](upstream/README.md). They remain research material under this one skill, not additional skills to invoke.
+
 ## Choose a guide
 
 | If the question is… | Read |
@@ -27,12 +35,6 @@ The images in [`images/`](images/) are real files downloaded from online sources
 
 The library covers layer order and overlap, elevation, contact/cast/ambient/inset shadows, light direction, diffuse and specular cues, matte/glossy/metallic/translucent materials, glass-like UI, blur and reflection/refraction approximations. It does not try to teach full 3D rendering or WebGL unless a specific FM-Space task needs those topics.
 
-## Image collection
+## Current image collection
 
-- `layered-shade-editor.png` — real shadow editor with layered controls, live surface preview, light direction, and CSS output.
-- `open-glass-liquid-light.png` and `open-glass-components-1.png` — actual interface and component catalog examples.
-- `open-glass-components-2.png` — actual card, stats, alert, and banner examples.
-- `open-glass-light-direction.png` — the same rendered card with three different light directions.
-- `open-glass-looks.png` — five distinct glass treatments shown side by side.
-- `open-glass-materials.png` — frost, thickness, and spectral edge studies.
-- `glass-facade-reflection.jpg` and `water-reflection-hotel.jpg` — reflections from real glass and water; `cast-shadow-sculpture.jpg` shows a real physical cast shadow.
+The current 14 files are a starting set only. They do **not** meet the new minimum for any technique collection. `sources.md` records their origin. Keep the library open until every technique has at least 10 distinct, visually verified image files under the collection standard above.

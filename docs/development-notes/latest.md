@@ -1,3 +1,9 @@
+# Latest development handoff
+
+- 2026-12-31 — Preserved full context from two UI-effect skill repositories under `.agents/skills/visual-depth-materials/references/upstream/`: the complete `design-effects-skill` repository and nine complete `design.how` effect modules with their original supporting files. Added a source precedence guide and a combined effect-principles guide that integrate the relevant material, lighting, layering, touch, motion, performance, and verification advice while filtering out unrelated page recipes and branding guidance. Conflicts resolve to Lewis’s current request and approved FM-Space design, then FM-Space instructions and the adapted skill, then relevant verified local references, with upstream defaults last. Saved and visually checked local demo previews; these do not count toward the per-technique image minimum. Added four verified physical water-reflection photos to the source log. No website code changed. No Stitch calls.
+
+- 2026-12-31 — Lewis raised the visual reference minimum to at least 10 distinct, visually verified image files per specific technique, aiming for five real-world and five actual web/interface examples where both kinds exist. Updated the visual-depth skill and reference index to define a technique as a specific effect/subtype and to require continued research after an individual search route fails. The current 10 images remain a starting set and do not satisfy the per-technique minimum. No app code changed. No commit or push.
+
 - 2026-12-31 — Replaced the six original SVG illustrations in `visual-depth-materials` with 10 image files downloaded from online sources: real UI and shadow-editor captures plus photographs of physical shadow and reflection. Opened and checked each image; removed an irrelevant title-card image. Updated the effect guides, source records, image-verification rule, `AGENTS.md`, and repo map. No app code changed. This supersedes the original SVG-based reference library.
 
 - 2026-12-31 — Lewis rejected the first brand-sheet color combination as visually mismatched. Recorded that feedback in the project-local UI/UX Pro Max skill. The live Glass Button styling is a fixed reference for the replacement palette; its background colors must be chosen to suit the glass treatment. No replacement palette has been approved or applied.
@@ -9,8 +15,6 @@
 - 2026-12-31 — Set iPad portrait and landscape as FM-Space’s primary design target, with desktop and responsive phone layouts, in `AGENTS.md` and the design skill guides. Updated the Generate Design example to iPad-first and preserved Stitch API enum values such as `DESKTOP`. No Stitch calls were made.
 
 - 2026-12-31 — Added only Stitch Generate Design and Manage Design System as copied, project-local Codex skills under `.agents/skills/`. Updated `AGENTS.md` with the staged website design approvals and skill paths, and refreshed the repo map. Stitch was not called. The installer skipped its security audit because GitHub did not confirm the repository is public.
-
-# Latest development handoff
 
 - 2026-12-31 — Fixed the Glass Button’s square search outline by setting the button’s radius directly, since Tailwind’s `all-unset` reset left it square. Reused the centered Glass Button style for edition choices, filters, role choices, pagination, playback, recovery and correction actions. Preserved routes and behavior, kept active editions visible, and added touch/reduced-motion support. Checked phone, iPad portrait/landscape and desktop layouts.
 

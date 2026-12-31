@@ -26,6 +26,19 @@ These are physical references for how reflection and cast shadow behave. They ar
 | `cast-shadow-sculpture.jpg` | Jebulon, [Shadow David Michelangelo](https://commons.wikimedia.org/wiki/File:Shadow_David_Michelangelo.jpg) | CC0 |
 | `glass-facade-reflection.jpg` | Wilfredo Rodríguez, [Reflection of Parque Cultural Paulista building](https://commons.wikimedia.org/wiki/File:Reflection_of_Parque_Cultural_Paulista_building_in_Avenida_Paulista,_Brazil.jpg) | CC BY-SA 4.0 |
 | `water-reflection-hotel.jpg` | Julian Lupyan, [Reflection of the Flamingo Hotel in front of the Bellagio](https://commons.wikimedia.org/wiki/File:Reflection_of_the_Flamingo_Hotel_in_front_of_the_Bellagio.jpg) | CC0 |
+| `water-reflection-kinkaku-ji.jpg` | Basile Morin, [Kinkaku-ji reflection](https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg) | CC BY-SA 4.0 |
+| `water-reflection-namdae-stream.jpg` | Basile Morin, [Namdae Stream reflection](https://commons.wikimedia.org/wiki/File:Namdae_stream_water_reflection_of_colorful_clouds_from_Wolhwagyo_bridge_in_Gangneung_South_Korea.jpg) | CC BY-SA 4.0 |
+| `water-reflection-pakse-sunset.jpg` | Basile Morin, [Pakse sunset reflection](https://commons.wikimedia.org/wiki/File:Water_reflection_of_sunset_with_gray_and_orange_clouds_and_boats_moored_to_the_bank_in_Pakse_Laos.jpg) | CC BY-SA 4.0 |
+| `water-reflection-don-khon-clouds.jpg` | Basile Morin, [Don Khon cloud reflection](https://commons.wikimedia.org/wiki/File:Water_reflection_of_stringy_gray_and_white_clouds_in_a_pond_on_a_sand_beach_of_Don_Khon_at_sunrise_in_Laos.jpg) | CC BY-SA 4.0 |
+
+## Bundled effect-skill sources
+
+These complete source bundles are preserved under [`upstream/`](upstream/README.md) so Codex can inspect the original context, examples, and assets locally. They are not counted as verified technique images unless a specific image is opened, confirmed relevant, and catalogued above.
+
+- [bilioveloso/design-effects-skill](https://github.com/bilioveloso/design-effects-skill/tree/e7cef0a11492da319e89d5d45dd30085ae545900), revision `e7cef0a11492da319e89d5d45dd30085ae545900`: complete repository snapshot, including its skill, README, examples, plugin metadata, and assets. No repository `LICENSE` file was present in the inspected revision; source provenance is retained in the bundle.
+- [arla6ka/design.how](https://github.com/arla6ka/design.how/tree/1ce5304466db2ba47a7a7524603e86df77c702bd), revision `1ce5304466db2ba47a7a7524603e86df77c702bd`: complete effect modules `ai-lights`, `blur-glow`, `color-depth`, `emboss`, `glass-type`, `holo`, `liquid-metal`, `liquid-ui`, and `slide-stack`, including their accompanying files. Its MIT license is preserved with the bundle.
+
+The bundle README records scope, conflicts, limitations, and adaptation rules. If upstream recommendations conflict, use the precedence there: Lewis's current request and approved design first; FM-Space instructions and this adapted skill next; the relevant local effect guide and verified images next; upstream defaults last. Do not merge conflicting visual recipes into a hybrid without a matching reference.
 
 ## Reading and technical sources
 
