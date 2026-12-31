@@ -54,6 +54,17 @@ Skip these Git steps for conversation alone.
 | Media and visual references | `public/football/`, `public/fonts/`, `docs/screenshots/` |
 | Tests and tooling | `tests/*.test.mjs`, `tests/browser.mjs`, `package.json`, `next.config.ts`, `.github/workflows/` |
 
+## Website design workflow
+
+When I share a rough website idea, with or without reference images:
+
+1. Inspect the idea and any images, then write a clear brief with the goal, scope, what to preserve, proposed behavior, and observable checks for phone, iPad, keyboard use, and accessibility. Show me the brief and ask whether it is right. Do not invoke design skills or change code until I approve the brief.
+2. After I approve the brief, use `ui-ux-pro-max` to propose a design direction and ask me to approve it.
+3. After I approve the direction, use `stitch::generate-design` to create visual options in Stitch and let me choose one.
+4. Use `impeccable` to implement the design I chose. Show me the implementation and ask whether it looks right.
+5. Review the implementation with `web-design-guidelines`. If it finds issues, use `impeccable` to fix them and rerun the review. Show me the reviewed result and get my final approval before publishing.
+6. Publish to FM-Space only when I explicitly ask.
+
 ## Other skills
 
 Match the requested name or folder to its exact path. Read that file directly. Never choose by filename alone.
@@ -67,12 +78,14 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | `ui-ux-pro-max` | UI/UX design intelligence and its grouped companion packs | `.agents/skills/ui-ux-pro-max/SKILL.md` |
 | `impeccable` | Frontend design, critique and refinement | `.agents/skills/impeccable/SKILL.md` |
 | `web-design-guidelines` | Vercel Web Interface Guidelines review | `.agents/skills/web-design-guidelines/SKILL.md` |
+| `stitch::generate-design` | Create visual options from an approved brief | `.agents/skills/stitch-generate-design/SKILL.md` |
+| `stitch::manage-design-system` | Create or update a Stitch design system; show the proposal and wait for approval before saving it in Stitch | `.agents/skills/stitch-manage-design-system/SKILL.md` |
 
 For UI work, use plain CSS, keep phone and iPad layouts accessible and responsive, and skip design essays and wireframes. Leave Tailwind unconfigured unless asked.
 
 ## Google Stitch
 
-Use an existing Stitch project only when the user explicitly names it; otherwise create a new project. POST JSON-RPC to `https://stitch.googleapis.com/mcp`, calling `tools/list` before `tools/call`. Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`. On failure, stop and report the exact redacted error. Never invent a design.
+Before any Stitch call, confirm `STITCH_API_KEY` is available and the Stitch MCP connection works; if either is unavailable, stop and report that Stitch was not used. Never write the key into repository files. Use an existing Stitch project only when the user explicitly names it; otherwise create a new project. POST JSON-RPC to `https://stitch.googleapis.com/mcp`, calling `tools/list` before `tools/call`. Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`. On failure, stop and report the exact redacted error. Never invent a design. When using `stitch::manage-design-system`, show me the proposed design system and wait for my explicit approval before saving it in Stitch.
 
 ## Checks and handoff
 

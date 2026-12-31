@@ -9,7 +9,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 - **Player search, scoring, forms and motion:** `src/features/players/`
 - **Server data and demo fixtures:** `src/server/`
 - **Database schema and import tooling:** `database/` and `scripts/`
-- **Design skills:** `.agents/skills/`; UI UX Pro Max companion packs are under `.agents/skills/ui-ux-pro-max/companions/`
+- **Design skills:** `.agents/skills/`; Stitch Generate Design and Manage Design System are under `.agents/skills/stitch-*`; UI UX Pro Max companion packs are under `.agents/skills/ui-ux-pro-max/companions/`
 - **Codex specialist agents:** `.codex/agents/`
 - **Project notes, audits and launch guidance:** `docs/`
 - **Football imagery, animation and fonts:** `public/football/` and `public/fonts/`
@@ -20,7 +20,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 Every item below is an exact path from the repository root. Sections are collapsed for easier browsing.
 
 <details>
-<summary>Agent skills and their resources (344 files)</summary>
+<summary>Agent skills and their resources (350 files)</summary>
 
 - `.agents/skills/caveman/SKILL.md`
 - `.agents/skills/impeccable/SKILL.md`
@@ -189,6 +189,12 @@ Every item below is an exact path from the repository root. Sections are collaps
 - `.agents/skills/reanimate/scripts/package.json`
 - `.agents/skills/reanimate/scripts/setup.sh`
 - `.agents/skills/reanimate/scripts/sheet.ts`
+- `.agents/skills/stitch-generate-design/SKILL.md`
+- `.agents/skills/stitch-generate-design/examples/enhanced-prompt.md`
+- `.agents/skills/stitch-generate-design/references/design-mappings.md`
+- `.agents/skills/stitch-generate-design/references/prompt-keywords.md`
+- `.agents/skills/stitch-manage-design-system/SKILL.md`
+- `.agents/skills/stitch-manage-design-system/reference/tool-schema.md`
 - `.agents/skills/supabase-postgres-best-practices/CHANGELOG.md`
 - `.agents/skills/supabase-postgres-best-practices/SKILL.md`
 - `.agents/skills/supabase-postgres-best-practices/references/_contributing.md`

@@ -1,3 +1,5 @@
+- 2026-12-31 — Added only Stitch Generate Design and Manage Design System as copied, project-local Codex skills under `.agents/skills/`. Updated `AGENTS.md` with the staged website design approvals and skill paths, and refreshed the repo map. Stitch was not called. The installer skipped its security audit because GitHub did not confirm the repository is public.
+
 # Latest development handoff
 
 - 2026-12-31 — Reworked the repo map into a Markdown guide with grouped, collapsible sections and the complete exact-path inventory. Synced the remote deletion of `.agents/skills/audit/SKILL.md`, removed its stale `AGENTS.md` entry, and updated map links to `docs/repo-map.md`.
