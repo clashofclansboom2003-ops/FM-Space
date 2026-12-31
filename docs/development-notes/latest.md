@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-31 — Grouped UI/UX Pro Max's five companion skill packs beneath `.agents/skills/ui-ux-pro-max/companions/` and added explicit paths to the parent skill. The three primary project-local skill roots remain UI/UX Pro Max, Impeccable and Web Design Guidelines. Refreshed the repo map; no push requested for this reorganization.
+
 - 2026-12-31 — Installed UI/UX Pro Max, Impeccable and Vercel Web Design Guidelines locally in FM-Space. UI/UX Pro Max also supplies bundled design sub-skills; Impeccable installed Codex support agents. Updated the skill lookup in `AGENTS.md`. The Skills CLI skipped its security assessment because GitHub did not confirm the Vercel repository is public. No Stitch MCP was used.
 
 - 2026-12-31 — Added root `example.txt` for the FM-Space repository separation test.

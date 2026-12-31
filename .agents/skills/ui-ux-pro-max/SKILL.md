@@ -6,6 +6,16 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 
 UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.
 
+## Companion Skill Packs
+
+The focused companion packs for banners, branding, design systems, slides, and UI styling are grouped under `companions/`. When a task needs one of these specialties, read its `SKILL.md` and follow the paths relative to that companion folder:
+
+- `companions/banner-design/SKILL.md`
+- `companions/brand/SKILL.md`
+- `companions/design-system/SKILL.md`
+- `companions/slides/SKILL.md`
+- `companions/ui-styling/SKILL.md`
+
 ## When to Apply
 
 当任务涉及 **UI 结构、视觉设计决策、交互模式或用户体验质量控制** 时，应使用此 Skill。

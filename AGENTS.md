@@ -65,7 +65,7 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
 | `token-efficiency` | Efficient context use | `.agents/skills/token-efficiency/SKILL.md` |
 | `audit` | Evidence-based repository audit | `.agents/skills/audit/SKILL.md` |
-| `ui-ux-pro-max` | UI/UX design intelligence and design systems | `.agents/skills/ui-ux-pro-max/SKILL.md` |
+| `ui-ux-pro-max` | UI/UX design intelligence and its grouped companion packs | `.agents/skills/ui-ux-pro-max/SKILL.md` |
 | `impeccable` | Frontend design, critique and refinement | `.agents/skills/impeccable/SKILL.md` |
 | `web-design-guidelines` | Vercel Web Interface Guidelines review | `.agents/skills/web-design-guidelines/SKILL.md` |
 
