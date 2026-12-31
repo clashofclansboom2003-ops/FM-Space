@@ -1,7 +1,6 @@
 'use client';
 
 import {filters,type Filter} from './demo-scouting';
-import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {useEffect, useRef, useTransition} from 'react';
 import { editions, editionName, type Edition } from './catalog';
@@ -34,12 +33,12 @@ export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolea
 
   return <div className="search-controls">
     <nav className="edition-control" aria-label="Edition">
-      {editions.map(option => <Link key={option} href={searchHref(option,query,1,filter)} aria-current={edition === option ? 'page' : undefined}
+      {editions.map(option => <GlassButtonLink className="glass-button-control" key={option} size="sm" href={searchHref(option,query,1,filter)} aria-current={edition === option ? 'page' : undefined}
         onClick={() => {
           clearTimeout(timer.current);
           document.cookie = 'fm_edition=' + option + '; Path=/; Max-Age=31536000; SameSite=Lax' +
             (location.protocol === 'https:' ? '; Secure' : '');
-        }}>{editionName[option]}</Link>)}
+        }}>{editionName[option]}</GlassButtonLink>)}
     </nav>
     <form className="search-form" action="/" role="search" onSubmit={event => {
       event.preventDefault();
@@ -60,7 +59,7 @@ export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolea
       </div>
     </form>
     {demo && <nav className="filters" aria-label="Quick filters">
-      {Object.entries(filters).map(([key,label])=><GlassButtonLink key={key} className="filter-glass-button" size="sm" scroll={false} aria-current={filter===key?'true':undefined}
+      {Object.entries(filters).map(([key,label])=><GlassButtonLink key={key} className="glass-button-control" size="sm" scroll={false} aria-current={filter===key?'true':undefined}
         onClick={()=>clearTimeout(timer.current)} href={searchHref(edition,query,1,filter===key?undefined:key)}>{label}</GlassButtonLink>)}
     </nav>}
     <span className="search-progress" role="status">{pending ? 'Searching…' : ''}</span>

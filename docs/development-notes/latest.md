@@ -6,6 +6,8 @@
 
 # Latest development handoff
 
+- 2026-12-31 — Fixed the Glass Button’s square search outline by setting the button’s radius directly, since Tailwind’s `all-unset` reset left it square. Reused the centered Glass Button style for edition choices, filters, role choices, pagination, playback, recovery and correction actions. Preserved routes and behavior, kept active editions visible, and added touch/reduced-motion support. Checked phone, iPad portrait/landscape and desktop layouts.
+
 - 2026-12-31 — Reworked the repo map into a Markdown guide with grouped, collapsible sections and the complete exact-path inventory. Synced the remote deletion of `.agents/skills/audit/SKILL.md`, removed its stale `AGENTS.md` entry, and updated map links to `docs/repo-map.md`.
 
 - 2026-12-31 — Grouped UI/UX Pro Max's five companion skill packs beneath `.agents/skills/ui-ux-pro-max/companions/` and added explicit paths to the parent skill. The three primary project-local skill roots remain UI/UX Pro Max, Impeccable and Web Design Guidelines. Refreshed the repo map; no push requested for this reorganization.

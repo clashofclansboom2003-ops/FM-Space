@@ -6,6 +6,7 @@ import {cookies} from 'next/headers';
 import {redirect} from 'next/navigation';
 import {editionName, roles} from '../features/players/catalog';
 import {SearchForm} from '../features/players/search-form';
+import {GlassButtonLink} from '../components/ui/glass-button';
 import {isEdition,lastPage,normalize,queryText,searchHref} from '../features/players/search';
 import {demo,playerHref,searchPlayers,snapshot} from '../server/players';
 
@@ -67,9 +68,9 @@ export default async function Home({searchParams}: {searchParams:Promise<Record<
           </Link></li>;
         })}</ul></div>}
       {(page > 1 || data.results?.more) && <nav className="pagination" aria-label="Results pages">
-        {page > 1 && <Link className="button" href={searchHref(edition,query,page-1,filter)}>Previous</Link>}
+        {page > 1 && <GlassButtonLink className="glass-button-control" size="sm" href={searchHref(edition,query,page-1,filter)}>Previous</GlassButtonLink>}
         <span>Page {page}</span>
-        {data.results?.more && page < lastPage && <Link className="button" href={searchHref(edition,query,page+1,filter)}>Next</Link>}
+        {data.results?.more && page < lastPage && <GlassButtonLink className="glass-button-control" size="sm" href={searchHref(edition,query,page+1,filter)}>Next</GlassButtonLink>}
         {data.results?.more && page === lastPage && <span>Refine your search to see more.</span>}
       </nav>}
     </section>

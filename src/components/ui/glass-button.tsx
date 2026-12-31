@@ -7,7 +7,7 @@ function cn(...inputs: (string | undefined | null | false)[]): string {
 }
 
 const glassButtonVariants = cva(
-  'relative isolate all-unset cursor-pointer rounded-full transition-all',
+  'relative isolate all-unset cursor-pointer rounded-full',
   {
     variants: {
       size: {
@@ -48,7 +48,7 @@ const GlassButton = React.forwardRef<HTMLButtonElement, GlassButtonProps>(
       <button className={cn('glass-button', glassButtonVariants({ size }))} ref={ref} {...props}>
         <span className={cn(glassButtonTextVariants({ size }), contentClassName)}>{children}</span>
       </button>
-      <div className="glass-button-shadow" aria-hidden="true" />
+      <div className="glass-button-shadow rounded-full" aria-hidden="true" />
     </div>
   ),
 );
@@ -68,7 +68,7 @@ const GlassButtonLink = React.forwardRef<HTMLAnchorElement, GlassButtonLinkProps
       <Link className={cn('glass-button', 'glass-button-link', glassButtonVariants({ size }))} ref={ref} {...props}>
         <span className={cn(glassButtonTextVariants({ size }), contentClassName)}>{children}</span>
       </Link>
-      <div className="glass-button-shadow" aria-hidden="true" />
+      <div className="glass-button-shadow rounded-full" aria-hidden="true" />
     </div>
   ),
 );

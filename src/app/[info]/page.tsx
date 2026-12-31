@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import {GlassButtonLink} from '../../components/ui/glass-button';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {catalogVersion,editionName,editions,fields,roles,type Role} from '../../features/players/catalog';
@@ -88,7 +89,7 @@ export default async function Information({params}:Props) {
     </>}
     {info === 'corrections' && <>
       <p>Include the profile link, edition, database update, field name, expected value and an authorized source.</p>
-      {contact ? <a className="button" href={'mailto:'+contact+'?subject=Touchline%20Index%20correction'}>Email a correction</a>
+      {contact ? <GlassButtonLink className="glass-button-control" size="sm" href={'mailto:'+contact+'?subject=Touchline%20Index%20correction'}>Email a correction</GlassButtonLink>
         : <p className="notice">The correction address is pending configuration.</p>}
     </>}
   </article>;

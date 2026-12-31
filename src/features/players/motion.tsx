@@ -1,6 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
+import {GlassButton} from '@/components/ui/glass-button';
 
 export function Stadium(){
   const video=useRef<HTMLVideoElement>(null);
@@ -35,8 +36,8 @@ export function Stadium(){
       <source media="(max-width: 530px), (min-width: 760px) and (max-width: 900px)" src="/football/kickoff-mobile.mp4" type="video/mp4" />
       <source src="/football/kickoff.mp4" type="video/mp4" />
     </video>
-    {!failed && <button type="button" onClick={toggle} aria-label={action+' stadium video'}>
+    {!failed && <GlassButton className="glass-button-control stadium-glass-control" size="sm" type="button" onClick={toggle} aria-label={action+' stadium video'}>
       <span aria-hidden="true">{action==='Pause'?'Ⅱ':action==='Replay'?'↻':'▶'}</span> {action}
-    </button>}
+    </GlassButton>}
   </div>;
 }

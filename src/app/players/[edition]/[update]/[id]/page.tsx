@@ -1,4 +1,5 @@
 import {Charts} from '../../../../../features/players/charts';
+import {GlassButtonLink} from '../../../../../components/ui/glass-button';
 import {cards,portrait,readFilter} from '../../../../../features/players/demo-scouting';
 import type {Metadata} from 'next';
 import Link from 'next/link';
@@ -93,7 +94,7 @@ export default async function Profile({params,searchParams}: Props) {
           if(filter) params.set('filter',filter);
           if (q) params.set('q',q);
           if (safePage > 1) params.set('page',String(safePage));
-          return <Link key={position} scroll={false} href={base+'?'+params} aria-current={role === position ? 'true' : undefined}>{roles[position]}</Link>;
+          return <GlassButtonLink className="glass-button-control" key={position} size="sm" scroll={false} href={base+'?'+params} aria-current={role === position ? 'true' : undefined}>{roles[position]}</GlassButtonLink>;
         })}
       </nav>}
       {rating && rating.value === null && <p className="rating-reason">
