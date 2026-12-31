@@ -41,7 +41,7 @@ Skip these Git steps for conversation alone.
 
 ## Repo map
 
-[Every tracked file](docs/repo-map.txt) has one exact path from the repo root. Search it by filename or folder. For new local files use `git ls-files --others --exclude-standard`.
+[FM-Space repo map](docs/repo-map.md) gives a quick guide and the full tracked-file inventory. Every inventory entry is an exact path from the repo root; search by filename or folder. For new local files use `git ls-files --others --exclude-standard`.
 
 | Task | Start here |
 | --- | --- |
@@ -64,7 +64,6 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | `reanimate` | Motion and visual references | `.agents/skills/reanimate/SKILL.md` |
 | `supabase-postgres-best-practices` | Supabase / Postgres | `.agents/skills/supabase-postgres-best-practices/SKILL.md` |
 | `token-efficiency` | Efficient context use | `.agents/skills/token-efficiency/SKILL.md` |
-| `audit` | Evidence-based repository audit | `.agents/skills/audit/SKILL.md` |
 | `ui-ux-pro-max` | UI/UX design intelligence and its grouped companion packs | `.agents/skills/ui-ux-pro-max/SKILL.md` |
 | `impeccable` | Frontend design, critique and refinement | `.agents/skills/impeccable/SKILL.md` |
 | `web-design-guidelines` | Vercel Web Interface Guidelines review | `.agents/skills/web-design-guidelines/SKILL.md` |
@@ -81,5 +80,5 @@ Use remote MCP project Touchline Index (`11324617814023282258`). POST JSON-RPC t
 - For `npm run test:e2e`, run the demo on port 3000 with Chromium at `/usr/bin/chromium` or set `CHROMIUM_PATH`.
 - Ask before database changes, new dependencies or data overwrites. Separate PC and Touch, retain snapshots and never present unverified or fictional data as real.
 - Never print or commit secrets. Commit or push only when asked. Set local Git identity to `clashofclansboom2003-ops` / `341032004+clashofclansboom2003-ops@users.noreply.github.com` before committing. Exclude Next.js additions to this file unless requested.
-- Update the handoff after changes. After staging file additions, moves or deletions, refresh the map from the root with `git ls-files > docs/repo-map.txt` and include it with the changes.
+- Update the handoff after changes. After staging file additions, moves or deletions, refresh the exact path inventory in `docs/repo-map.md` from `git ls-files`, keeping the overview and area headings, and include the map with the changes.
 - Keep replies short. Report only checks actually run.

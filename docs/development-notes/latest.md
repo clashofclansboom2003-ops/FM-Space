@@ -1,5 +1,7 @@
 # Latest development handoff
 
+- 2026-12-31 — Reworked the repo map into a Markdown guide with grouped, collapsible sections and the complete exact-path inventory. Synced the remote deletion of `.agents/skills/audit/SKILL.md`, removed its stale `AGENTS.md` entry, and updated map links to `docs/repo-map.md`.
+
 - 2026-12-31 — Grouped UI/UX Pro Max's five companion skill packs beneath `.agents/skills/ui-ux-pro-max/companions/` and added explicit paths to the parent skill. The three primary project-local skill roots remain UI/UX Pro Max, Impeccable and Web Design Guidelines. Refreshed the repo map; no push requested for this reorganization.
 
 - 2026-12-31 — Installed UI/UX Pro Max, Impeccable and Vercel Web Design Guidelines locally in FM-Space. UI/UX Pro Max also supplies bundled design sub-skills; Impeccable installed Codex support agents. Updated the skill lookup in `AGENTS.md`. The Skills CLI skipped its security assessment because GitHub did not confirm the Vercel repository is public. No Stitch MCP was used.
@@ -16,7 +18,7 @@
 
 - 2026-12-29 — Installed the `ponytail` skill and MIT license from [SuperCodeAgents/ponytail-skill](https://github.com/SuperCodeAgents/ponytail-skill/tree/09c434ab73ca43761c5d8b0c5d341926c2fba710/skills/ponytail). Updated the skill table and file index. No runtime dependencies.
 
-- 2026-12-29 — Added the full tracked file index in `docs/repo-map.txt` and skill name lookup in `AGENTS.md`. The React skill declares `vercel-react-best-practices`. All six skill paths and the existing Git sync rules are unchanged.
+- 2026-12-29 — Added the full tracked file index in the repo map and skill name lookup in `AGENTS.md`. The React skill declares `vercel-react-best-practices`. All six skill paths and the existing Git sync rules are unchanged.
 
 - Base `main` contained the uploaded Next.js dependency manifest and `AGENTS (1).md`. Its referenced README, Touch reference, local skills and prior handoff were absent. This branch keeps Next.js App Router and TypeScript and adds a server-only Postgres adapter. The initial Supabase client dependencies are left intact.
 - Google Stitch project [Touchline Index](https://stitch.withgoogle.com/projects/11324617814023282258) contains the phone search, player dossier and methodology/source designs. Reviewed each generated HTML export and adapted the layouts to native controls, system fonts, responsive detail grids and server-rendered results. Project access is controlled by the design owner's Google account.

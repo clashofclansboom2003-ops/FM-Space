@@ -2,7 +2,7 @@
 
 - **Audit date:** 2026-12-29
 - **Audited revision:** `3b616d3ec5d2d3d3442fdc8e41739b32e6b4a415`
-- **Method:** [Repository audit skill](../../.agents/skills/audit/SKILL.md)
+- **Method:** Repository audit workflow
 
 ## Verdict
 
@@ -26,7 +26,7 @@ All findings below were confirmed on the audited revision or in GitHub settings 
 | L3 | Low | **Dependency maintenance has two gaps.** The install reported ESLint 9 as unsupported. Both Supabase clients are production dependencies, but the app uses `pg` directly and imports neither client. Upgrade ESLint with a compatible Next config and remove unused dependencies. [Package manifest](../../package.json) · [Postgres adapter](../../src/server/players.ts#L1) |
 | L4 | Low | **The search page starts a large video download by default.** For users without a reduced-motion preference, the stadium component starts playback on mount. The mobile clip is 2.6 MiB and the desktop clip is 2.7 MiB. Keep the poster and request the clip on Play. [Stadium component](../../src/features/players/motion.tsx#L10) |
 | L5 | Low | **Vendored Reanimate lacks a recorded upstream revision.** The repo includes a license and lockfile. The setup script installs dependencies and may download Chromium. Record the upstream commit and use the frozen lockfile for setup. [Setup script](../../.agents/skills/reanimate/scripts/setup.sh#L8) |
-| L6 | Low | **Repository maintenance docs were stale.** At audit time the map still listed the deleted `add-reanimate.yml` workflow, the handoff referred to an absent `Evian.txt`, and `AGENTS.md` repeated the Git sync procedure. Publishing this report refreshed the map. The historical handoff and repeated instructions still need review. [Repo map](../repo-map.txt) · [Handoff](../development-notes/latest.md) · [Agent instructions](../../AGENTS.md#L8) |
+| L6 | Low | **Repository maintenance docs were stale.** At audit time the map still listed the deleted `add-reanimate.yml` workflow, the handoff referred to an absent `Evian.txt`, and `AGENTS.md` repeated the Git sync procedure. Publishing this report refreshed the map. The historical handoff and repeated instructions still need review. [Repo map](../repo-map.md) · [Handoff](../development-notes/latest.md) · [Agent instructions](../../AGENTS.md#L8) |
 | L7 | Low | **The public repository lacks a root `LICENSE` and `SECURITY.md`.** Asset and skill licenses are present. Document the owner's licensing decision and a private channel for reporting vulnerabilities. |
 
 ## Coverage
@@ -41,7 +41,7 @@ All findings below were confirmed on the audited revision or in GitHub settings 
 | 5. Database and data | **NOT VERIFIED live.** Static review found approval-filtered views, edition-scoped keys, and transactional imports. In a local unapproved production-mode smoke test the directory was unavailable and the profile and both sitemap routes returned `404`. Live grants, exposed schemas, row visibility, import rollback, query plans, and dataset rights were unverified. |
 | 6. Correctness and tests | **FINDINGS.** Lint, typecheck, all 12 unit tests, production build, and `npm run test:e2e` passed. The historical catalog compatibility issue surfaced in source review. |
 | 7. Frontend and SEO | **FINDINGS.** Chromium passed keyboard, focus, and axe checks. Supplemental 320px and 820px checks found no axe violations or horizontal overflow on three sampled pages and confirmed reduced motion suppressed autoplay. Physical iPad Safari, full WCAG 2.2 AA conformance, and deployed production SEO were unverified. |
-| 8. Docs and maintenance | **FINDINGS.** Verified setup commands and compared `docs/repo-map.txt` against `git ls-files`. |
+| 8. Docs and maintenance | **FINDINGS.** Verified setup commands and compared `docs/repo-map.md` against `git ls-files`. |
 | 9. GitHub settings | **FINDINGS.** GitHub confirmed public visibility, no branch protection or active rulesets, disabled Dependabot alerts, and six recently opened PRs. **NOT VERIFIED** due to API access limits were secret scanning and push protection, code scanning and open alerts, and default workflow-token permissions. Check GitHub Settings under Code security and Actions → General. |
 | 10. Report verification | **PASS.** Rechecked the evidence and severity. The audit changed no source files, GitHub settings, or live data. |
 
