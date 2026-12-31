@@ -46,7 +46,9 @@ Skip these Git steps for conversation alone.
 | Task | Start here |
 | --- | --- |
 | Search and profiles | `src/app/page.tsx`, `src/app/players/[edition]/[update]/[id]/page.tsx` |
-| Info pages, shared UI, errors | `src/app/[info]/page.tsx`, `src/app/layout.tsx`, `src/app/style.css`, `src/app/error.tsx`, `src/app/not-found.tsx` |
+| Shared UI components | `src/components/ui/` |
+| Info pages and errors | `src/app/[info]/page.tsx`, `src/app/error.tsx`, `src/app/not-found.tsx` |
+| App layout and global styles | `src/app/layout.tsx`, `src/app/style.css` |
 | Player logic | `src/features/players/` contains catalog, scoring, search, forms, charts, motion and import validation |
 | Postgres and demo data | `src/server/players.ts`, `src/server/fixtures.ts`, `src/features/players/demo-scouting.ts` |
 | Schema, import and launch | `database/001_player_snapshots.sql`, `scripts/import.mjs`, `docs/data-and-launch.md` |

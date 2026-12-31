@@ -6,6 +6,7 @@ import {useRouter} from 'next/navigation';
 import {useEffect, useRef, useTransition} from 'react';
 import { editions, editionName, type Edition } from './catalog';
 import { queryLimit, queryText, searchHref } from './search';
+import { GlassButton, GlassButtonLink } from '@/components/ui/glass-button';
 
 export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolean;filter?:Filter;edition: Edition; query: string; enabled: boolean}) {
   const router = useRouter();
@@ -55,12 +56,12 @@ export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolea
             const value = event.currentTarget.value;
             timer.current = setTimeout(() => search(value), 320);
           }} />
-        <button type="submit" disabled={!enabled}>Search</button>
+        <GlassButton className="search-glass-button" size="sm" type="submit" disabled={!enabled}>Search</GlassButton>
       </div>
     </form>
     {demo && <nav className="filters" aria-label="Quick filters">
-      {Object.entries(filters).map(([key,label])=><Link key={key} scroll={false} aria-current={filter===key?'true':undefined}
-        onClick={()=>clearTimeout(timer.current)} href={searchHref(edition,query,1,filter===key?undefined:key)}>{label}</Link>)}
+      {Object.entries(filters).map(([key,label])=><GlassButtonLink key={key} className="filter-glass-button" size="sm" scroll={false} aria-current={filter===key?'true':undefined}
+        onClick={()=>clearTimeout(timer.current)} href={searchHref(edition,query,1,filter===key?undefined:key)}>{label}</GlassButtonLink>)}
     </nav>}
     <span className="search-progress" role="status">{pending ? 'Searching…' : ''}</span>
   </div>;

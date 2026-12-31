@@ -6,6 +6,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 ## Quick guide
 
 - **Website pages, layout and styling:** `src/app/`
+- **Reusable UI components:** `src/components/ui/`
 - **Player search, scoring, forms and motion:** `src/features/players/`
 - **Server data and demo fixtures:** `src/server/`
 - **Database schema and import tooling:** `database/` and `scripts/`
@@ -449,7 +450,7 @@ Every item below is an exact path from the repository root. Sections are collaps
 </details>
 
 <details>
-<summary>Application source (21 files)</summary>
+<summary>Application source (23 files)</summary>
 
 - `src/app/[info]/page.tsx`
 - `src/app/error.tsx`
@@ -461,6 +462,8 @@ Every item below is an exact path from the repository root. Sections are collaps
 - `src/app/robots.ts`
 - `src/app/sitemap.xml/route.ts`
 - `src/app/style.css`
+- `src/components/ui/glass-button.css`
+- `src/components/ui/glass-button.tsx`
 - `src/features/players/catalog.ts`
 - `src/features/players/charts.tsx`
 - `src/features/players/demo-scouting.ts`

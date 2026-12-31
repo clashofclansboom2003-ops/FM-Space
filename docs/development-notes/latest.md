@@ -1,3 +1,5 @@
+- 2026-12-31 — Added the Glass Button to the player-search submit and preset-filter links. Added reusable button/link variants at `src/components/ui/`, their local stylesheet, the `class-variance-authority` dependency and the `@/*` TypeScript alias. The project has TypeScript and Tailwind packages; Tailwind is not activated, so the component uses its own CSS.
+
 - 2026-12-31 — Set iPad portrait and landscape as FM-Space’s primary design target, with desktop and responsive phone layouts, in `AGENTS.md` and the design skill guides. Updated the Generate Design example to iPad-first and preserved Stitch API enum values such as `DESKTOP`. No Stitch calls were made.
 
 - 2026-12-31 — Added only Stitch Generate Design and Manage Design System as copied, project-local Codex skills under `.agents/skills/`. Updated `AGENTS.md` with the staged website design approvals and skill paths, and refreshed the repo map. Stitch was not called. The installer skipped its security audit because GitHub did not confirm the repository is public.

@@ -20,6 +20,9 @@
         "name": "next"
       }
     ],
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "skipLibCheck": true,
     "allowJs": true,
     "resolveJsonModule": true

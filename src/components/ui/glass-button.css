@@ -1,0 +1,187 @@
+@property --angle-1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+@property --angle-2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
+
+.glass-button-wrap {
+  --anim-time: .4s;
+  --anim-ease: cubic-bezier(.25, 1, .5, 1);
+  --border-width: clamp(1px, .0625em, 4px);
+  --foreground: var(--ink);
+  --background: var(--card);
+  display: inline-flex;
+  position: relative;
+  z-index: 2;
+  color: var(--ink);
+  border-radius: 9999px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform var(--anim-time) var(--anim-ease);
+}
+
+.glass-button-wrap:has(.glass-button:active) { transform: rotateX(25deg); }
+
+.glass-button-shadow {
+  --shadow-cutoff-fix: 2em;
+  position: absolute;
+  top: calc(0% - var(--shadow-cutoff-fix) / 2);
+  left: calc(0% - var(--shadow-cutoff-fix) / 2);
+  width: calc(100% + var(--shadow-cutoff-fix));
+  height: calc(100% + var(--shadow-cutoff-fix));
+  filter: blur(clamp(2px, .125em, 12px));
+  pointer-events: none;
+  transition: filter var(--anim-time) var(--anim-ease);
+}
+
+.glass-button-shadow::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--shadow-cutoff-fix) - .5em);
+  left: calc(var(--shadow-cutoff-fix) - .875em);
+  box-sizing: border-box;
+  width: calc(100% - var(--shadow-cutoff-fix) - .25em);
+  height: calc(100% - var(--shadow-cutoff-fix) - .25em);
+  padding: .125em;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, oklch(from var(--foreground) l c h / 20%), oklch(from var(--foreground) l c h / 10%));
+  opacity: 1;
+  transition: all var(--anim-time) var(--anim-ease);
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-clip: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass-button-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.2;
+  cursor: pointer;
+  isolation: isolate;
+  appearance: none;
+}
+
+.glass-button-size-default { font-size: 1rem; font-weight: 500; }
+.glass-button-size-sm { font-size: .875rem; font-weight: 500; }
+.glass-button-size-lg { font-size: 1.125rem; font-weight: 500; }
+.glass-button-size-icon { width: 2.5rem; height: 2.5rem; }
+
+.glass-button-wrap .glass-button {
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-backdrop-filter: blur(clamp(1px, .125em, 4px));
+  backdrop-filter: blur(clamp(1px, .125em, 4px));
+  background: linear-gradient(-75deg, oklch(from var(--background) l c h / 5%), oklch(from var(--background) l c h / 20%), oklch(from var(--background) l c h / 5%));
+  box-shadow: inset 0 .125em .125em oklch(from var(--foreground) l c h / 5%), inset 0 -.125em .125em oklch(from var(--background) l c h / 50%), 0 .25em .125em -.125em oklch(from var(--foreground) l c h / 20%), 0 0 .1em .25em inset oklch(from var(--background) l c h / 20%), 0 0 oklch(from var(--background) l c h);
+  transition: all var(--anim-time) var(--anim-ease);
+}
+
+.glass-button-link { text-decoration: none; }
+.filters .glass-button-wrap .glass-button[aria-current] { background: linear-gradient(-75deg, oklch(from var(--background) l c h / 5%), oklch(from var(--background) l c h / 20%), oklch(from var(--background) l c h / 5%)); color: var(--ink); }
+
+.glass-button:hover {
+  -webkit-backdrop-filter: blur(.01em);
+  backdrop-filter: blur(.01em);
+  box-shadow: inset 0 .125em .125em oklch(from var(--foreground) l c h / 5%), inset 0 -.125em .125em oklch(from var(--background) l c h / 50%), 0 .15em .05em -.1em oklch(from var(--foreground) l c h / 25%), 0 0 .05em .1em inset oklch(from var(--background) l c h / 50%), 0 0 oklch(from var(--background) l c h);
+  transform: scale(.975);
+}
+
+.glass-button-text {
+  position: relative;
+  display: block;
+  color: oklch(from var(--foreground) l c h / 90%);
+  text-shadow: 0 .25em .05em oklch(from var(--foreground) l c h / 10%);
+  letter-spacing: -.025em;
+  user-select: none;
+  transition: all var(--anim-time) var(--anim-ease);
+}
+
+.glass-button-label-default { padding: .875rem 1.5rem; }
+.glass-button-label-sm { padding: .5rem 1rem; }
+.glass-button-label-lg { padding: 1rem 2rem; }
+.glass-button-label-icon { display: flex; width: 2.5rem; height: 2.5rem; align-items: center; justify-content: center; }
+
+.glass-button:hover .glass-button-text { text-shadow: .025em .025em .025em oklch(from var(--foreground) l c h / 12%); }
+
+.glass-button-text::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--border-width) / 2);
+  left: calc(var(--border-width) / 2);
+  z-index: 3;
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - var(--border-width));
+  height: calc(100% - var(--border-width));
+  overflow: clip;
+  border-radius: 9999px;
+  background: linear-gradient(var(--angle-2), transparent 0%, oklch(from var(--background) l c h / 50%) 40% 50%, transparent 55%);
+  background-position: 0%;
+  background-size: 200% 200%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transition: background-position calc(var(--anim-time) * 1.25) var(--anim-ease), --angle-2 calc(var(--anim-time) * 1.25) var(--anim-ease);
+}
+
+.glass-button:hover .glass-button-text::after { background-position: 25%; }
+.glass-button:active .glass-button-text::after { --angle-2: -15deg; background-position: 50% 15%; }
+
+.glass-button::after {
+  content: "";
+  position: absolute;
+  top: calc(0% - var(--border-width) / 2);
+  left: calc(0% - var(--border-width) / 2);
+  z-index: 1;
+  box-sizing: border-box;
+  width: calc(100% + var(--border-width));
+  height: calc(100% + var(--border-width));
+  padding: var(--border-width);
+  border-radius: 9999px;
+  background: conic-gradient(from var(--angle-1) at 50% 50%, oklch(from var(--foreground) l c h / 50%) 0%, transparent 5% 40%, oklch(from var(--foreground) l c h / 50%) 50%, transparent 60% 95%, oklch(from var(--foreground) l c h / 50%) 100%), linear-gradient(180deg, oklch(from var(--background) l c h / 50%), oklch(from var(--background) l c h / 50%));
+  box-shadow: inset 0 0 0 calc(var(--border-width) / 2) oklch(from var(--background) l c h / 50%);
+  transition: all var(--anim-time) var(--anim-ease), --angle-1 .5s ease;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-clip: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.glass-button:hover::after { --angle-1: -125deg; }
+.glass-button:active::after { --angle-1: -75deg; }
+.glass-button:disabled { cursor: not-allowed; opacity: .6; }
+.glass-button-wrap:has(.glass-button:hover) .glass-button-shadow { filter: blur(clamp(2px, .0625em, 6px)); }
+.glass-button-wrap:has(.glass-button:hover) .glass-button-shadow::after { top: calc(var(--shadow-cutoff-fix) - .875em); opacity: 1; }
+.glass-button-wrap:has(.glass-button:active) .glass-button-shadow { filter: blur(clamp(2px, .125em, 12px)); }
+.glass-button-wrap:has(.glass-button:active) .glass-button-shadow::after { top: calc(var(--shadow-cutoff-fix) - .5em); opacity: .75; }
+.glass-button-wrap:has(.glass-button:active) .glass-button-text { text-shadow: .025em .25em .05em oklch(from var(--foreground) l c h / 12%); }
+.glass-button-wrap:has(.glass-button:active) .glass-button { box-shadow: inset 0 .125em .125em oklch(from var(--foreground) l c h / 5%), inset 0 -.125em .125em oklch(from var(--background) l c h / 50%), 0 .125em .125em -.125em oklch(from var(--foreground) l c h / 20%), 0 0 .1em .25em inset oklch(from var(--background) l c h / 20%), 0 .225em .05em oklch(from var(--foreground) l c h / 5%), 0 .25em oklch(from var(--background) l c h / 75%), inset 0 .25em .05em oklch(from var(--foreground) l c h / 15%); }
+
+.search-glass-button { height: 44px; flex: none; }
+.search-glass-button .glass-button,
+.search-glass-button .glass-button-text { min-height: 44px; }
+.search-glass-button .glass-button-text { display: flex; align-items: center; }
+.filter-glass-button { min-height: 44px; }
+.filter-glass-button .glass-button,
+.filter-glass-button .glass-button-text { min-height: 44px; }
+.filter-glass-button .glass-button-text { display: flex; align-items: center; }
+
+@media (hover: none) and (pointer: coarse) {
+  .glass-button::after,
+  .glass-button:hover::after,
+  .glass-button:active::after { --angle-1: -75deg; }
+  .glass-button .glass-button-text::after,
+  .glass-button:active .glass-button-text::after { --angle-2: -45deg; }
+}

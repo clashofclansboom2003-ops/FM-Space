@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import './style.css';
+import '../components/ui/glass-button.css';
 
 export const metadata: Metadata = {
   title: {default:'Touchline Index | FM27 player database', template:'%s | Touchline Index'},
