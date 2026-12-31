@@ -72,7 +72,7 @@ For UI work, use plain CSS, keep phone and iPad layouts accessible and responsiv
 
 ## Google Stitch
 
-Use remote MCP project Touchline Index (`11324617814023282258`). POST JSON-RPC to `https://stitch.googleapis.com/mcp`, calling `tools/list` before `tools/call`. Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`. On failure, stop and report the exact redacted error. Never invent a design.
+Use an existing Stitch project only when the user explicitly names it; otherwise create a new project. POST JSON-RPC to `https://stitch.googleapis.com/mcp`, calling `tools/list` before `tools/call`. Send `X-Goog-Api-Key: $STITCH_API_KEY`, `Content-Type: application/json` and `Accept: application/json, text/event-stream`. On failure, stop and report the exact redacted error. Never invent a design.
 
 ## Checks and handoff
 
