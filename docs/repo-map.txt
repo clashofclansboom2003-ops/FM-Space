@@ -1,8 +1,6 @@
 .agents/skills/audit/SKILL.md
 .agents/skills/caveman/SKILL.md
 .agents/skills/design/SKILL.md
-.agents/skills/frontend-design/LICENSE.txt
-.agents/skills/frontend-design/SKILL.md
 .agents/skills/ponytail/LICENSE
 .agents/skills/ponytail/SKILL.md
 .agents/skills/react-best-practices/README.md
