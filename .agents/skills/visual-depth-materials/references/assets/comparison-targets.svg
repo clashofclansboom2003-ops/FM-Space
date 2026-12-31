@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Compare to the right source of truth</title>
+  <desc id="desc">An effect reference is compared at the effect level. An approved UI comp is compared as a complete component or screen at the same viewport and state.</desc>
+  <rect width="760" height="340" rx="18" fill="#eef3f8"/>
+  <text x="30" y="42" fill="#172a43" font-family="system-ui,sans-serif" font-size="20" font-weight="700">Match the comparison to the kind of reference</text>
+  <rect x="34" y="78" width="320" height="224" rx="14" fill="#fff" stroke="#c5d2df"/>
+  <text x="54" y="108" fill="#172a43" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Effect reference</text>
+  <rect x="62" y="132" width="112" height="90" rx="12" fill="#dce9f7" stroke="#9eb3ca"/>
+  <ellipse cx="118" cy="226" rx="44" ry="8" fill="#172a43" opacity=".18"/>
+  <path d="M187 177h42" stroke="#1f5dcc" stroke-width="2"/><path d="m222 171 10 6-10 6" fill="none" stroke="#1f5dcc" stroke-width="2"/>
+  <rect x="246" y="132" width="82" height="90" rx="10" fill="#fff" stroke="#9eb3ca"/>
+  <ellipse cx="287" cy="226" rx="35" ry="8" fill="#172a43" opacity=".18"/>
+  <text x="54" y="263" fill="#56697f" font-family="system-ui,sans-serif" font-size="13">Compare the shadow/material cue only.</text>
+  <rect x="406" y="78" width="320" height="224" rx="14" fill="#fff" stroke="#c5d2df"/>
+  <text x="426" y="108" fill="#172a43" font-family="system-ui,sans-serif" font-size="16" font-weight="700">Approved UI comp</text>
+  <rect x="432" y="125" width="268" height="102" rx="8" fill="#eaf0f6" stroke="#aebed0"/>
+  <rect x="443" y="137" width="74" height="78" rx="6" fill="#fff" stroke="#c2cfdd"/>
+  <rect x="528" y="138" width="160" height="16" rx="4" fill="#c6d4e4"/>
+  <rect x="528" y="163" width="146" height="11" rx="4" fill="#d4dee8"/>
+  <rect x="528" y="182" width="82" height="25" rx="12" fill="#194b83"/>
+  <text x="426" y="263" fill="#56697f" font-family="system-ui,sans-serif" font-size="13">Compare the whole view, same size and state.</text>
+</svg>

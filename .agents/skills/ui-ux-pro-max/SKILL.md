@@ -6,6 +6,12 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 
 For FM-Space, treat iPad as the primary web design target: cover portrait and landscape first, then provide desktop and responsive phone layouts. Use a different primary device only when the user asks for it.
 
+### Touchline Index brand feedback (Lewis, 2026-12-31)
+
+- Lewis rejected the first brand-sheet palette as a combination because the colors did not harmonize. Do not reuse that set: Night Ink `#0B1512`, Forest Surface `#12231C`, Raised Forest `#1A3025`, Pitch Lime `#C7F36A`, Scout Amber `#F5B65B`, Progress Mint `#77D9B6`, and Alert Coral `#FF8177`. This rejects the combination; it does not imply each individual color is permanently forbidden.
+- Keep the existing live FM-Space Glass Button appearance fixed: rounded glass material, reflections, outline, shadow, and interaction states stay as implemented in `src/components/ui/glass-button.css`. Palette work may change its theme colors only when Lewis approves; choose the normal and selected button backgrounds as part of the palette so the button reads clearly on its surrounding surface.
+- Research and judge palette colors together in context: canvas, panels, text, borders, button fills and labels, selected state, and data accents. Check that the set feels cohesive as well as meeting contrast requirements. Show the grouped palette and button treatment, then wait for Lewis's approval before replacing the brand-sheet palette or changing site code.
+
 UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.
 
 ## Companion Skill Packs

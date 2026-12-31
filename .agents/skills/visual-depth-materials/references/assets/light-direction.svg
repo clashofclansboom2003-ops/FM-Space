@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">One light direction connects highlight and shadow</title>
+  <desc id="desc">A light at upper left illuminates the top-left face of a raised panel and casts its shadow toward the lower right.</desc>
+  <rect width="760" height="340" rx="18" fill="#eef3f8"/>
+  <text x="30" y="42" fill="#172a43" font-family="system-ui,sans-serif" font-size="20" font-weight="700">One light source should explain the whole treatment</text>
+  <circle cx="130" cy="105" r="27" fill="#f4c968" stroke="#ce9632" stroke-width="2"/>
+  <path d="M153 122 292 211" stroke="#d7a63d" stroke-width="3" stroke-dasharray="8 7"/>
+  <path d="m281 200 15 13-19 1" fill="#d7a63d"/>
+  <text x="84" y="157" fill="#80550c" font-family="system-ui,sans-serif" font-size="14">light source</text>
+  <polygon points="280,168 460,168 505,205 325,205" fill="#fff" stroke="#b6c6d7" stroke-width="2"/>
+  <polygon points="280,168 325,205 325,260 280,223" fill="#c8d7e8" stroke="#9db0c5" stroke-width="2"/>
+  <polygon points="325,205 505,205 505,260 325,260" fill="#e2eaf3" stroke="#9db0c5" stroke-width="2"/>
+  <path d="M294 174 318 194" stroke="#fff" stroke-width="5"/>
+  <ellipse cx="422" cy="279" rx="128" ry="22" fill="#172a43" opacity=".16"/>
+  <path d="M375 273 520 293" stroke="#1f5dcc" stroke-width="2"/>
+  <text x="530" y="298" fill="#1f5dcc" font-family="system-ui,sans-serif" font-size="13">cast shadow away from light</text>
+  <text x="335" y="146" fill="#56697f" font-family="system-ui,sans-serif" font-size="13">lit top edge</text>
+</svg>

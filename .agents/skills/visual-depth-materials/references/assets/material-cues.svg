@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">Surface material cues</title>
+  <desc id="desc">Four rounded swatches show broad matte shading, a soft satin highlight, a narrow glossy reflection, and a metallic reflected band.</desc>
+  <defs>
+    <linearGradient id="matte" x2="0" y2="1"><stop stop-color="#e8eef5"/><stop offset="1" stop-color="#cbd7e4"/></linearGradient>
+    <linearGradient id="satin" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#e7f0fa"/><stop offset="1" stop-color="#becfe2"/></linearGradient>
+    <linearGradient id="gloss" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".12" stop-color="#dff0ff"/><stop offset=".22" stop-color="#9fb9d7"/><stop offset="1" stop-color="#d5e0ed"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#718aa5"/><stop offset=".25" stop-color="#f9fcff"/><stop offset=".48" stop-color="#9aadc2"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#778ea8"/></linearGradient>
+  </defs>
+  <rect width="760" height="340" rx="18" fill="#eef3f8"/>
+  <text x="30" y="42" fill="#172a43" font-family="system-ui,sans-serif" font-size="20" font-weight="700">Material changes the shape and strength of the highlight</text>
+  <g font-family="system-ui,sans-serif" text-anchor="middle">
+    <rect x="42" y="105" width="150" height="126" rx="16" fill="url(#matte)" stroke="#b5c4d4"/><text x="117" y="263" fill="#172a43" font-size="16" font-weight="700">Matte</text><text x="117" y="285" fill="#56697f" font-size="12">broad, quiet shading</text>
+    <rect x="222" y="105" width="150" height="126" rx="16" fill="url(#satin)" stroke="#aebfd2"/><path d="M238 119h116" stroke="#fff" stroke-width="5" opacity=".8"/><text x="297" y="263" fill="#172a43" font-size="16" font-weight="700">Satin</text><text x="297" y="285" fill="#56697f" font-size="12">soft highlight band</text>
+    <rect x="402" y="105" width="150" height="126" rx="16" fill="url(#gloss)" stroke="#9eb4cc"/><path d="M416 119h122" stroke="#fff" stroke-width="8" opacity=".95"/><text x="477" y="263" fill="#172a43" font-size="16" font-weight="700">Glossy</text><text x="477" y="285" fill="#56697f" font-size="12">brighter, sharper reflection</text>
+    <rect x="582" y="105" width="150" height="126" rx="16" fill="url(#metal)" stroke="#91a6bc"/><text x="657" y="263" fill="#172a43" font-size="16" font-weight="700">Metal-like</text><text x="657" y="285" fill="#56697f" font-size="12">strong reflected bands</text>
+  </g>
+</svg>
