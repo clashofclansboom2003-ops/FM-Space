@@ -1,6 +1,8 @@
 # Layering and elevation
 
-![Original diagram of page surfaces stacked at different elevations](assets/layer-stack.svg)
+![Actual glass UI over a photo background, with a floating toolbar, inspector, and lower player surface](images/open-glass-liquid-light.png)
+
+![Actual component catalog showing rendered interface controls](images/open-glass-components-1.png)
 
 ## What creates the sense of a layer
 
@@ -51,3 +53,8 @@ Do not add `z-index` without a visual need. A positioned element may need a high
 - A bright colored rim or glow with no related light or material in the scene.
 - Using blur as a shortcut for depth when the content needs to stay readable.
 - Changing the whole page to support a local component. Follow the skill's approval boundary.
+
+## Sources behind the guidance
+
+- [Material Design 3: Elevation](https://m3.material.io/styles/elevation/overview) explains how surface levels communicate hierarchy and how shadows and tonal changes work together.
+- [CSS Backgrounds and Borders: box shadows](https://drafts.csswg.org/css-backgrounds-3/#box-shadow) defines how shadows are painted and how inset shadows differ.

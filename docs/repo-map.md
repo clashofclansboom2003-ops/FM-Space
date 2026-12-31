@@ -10,7 +10,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 - **Player search, scoring, forms and motion:** `src/features/players/`
 - **Server data and demo fixtures:** `src/server/`
 - **Database schema and import tooling:** `database/` and `scripts/`
-- **Design skills and visual references:** `.agents/skills/`; depth/material guides and original diagrams are under `.agents/skills/visual-depth-materials/references/`; Stitch skills are under `.agents/skills/stitch-*`; UI UX Pro Max companion packs are under `.agents/skills/ui-ux-pro-max/companions/`
+- **Design skills and visual references:** `.agents/skills/`; depth/material guides and downloaded source images are under `.agents/skills/visual-depth-materials/references/`; Stitch skills are under `.agents/skills/stitch-*`; UI UX Pro Max companion packs are under `.agents/skills/ui-ux-pro-max/companions/`
 - **Codex specialist agents:** `.codex/agents/`
 - **Project notes, audits and launch guidance:** `docs/`; design discovery notes are in `brainstorms/`
 - **Football imagery, animation and fonts:** `public/football/` and `public/fonts/`
@@ -21,7 +21,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 Every item below is an exact path from the repository root. Sections are collapsed for easier browsing.
 
 <details>
-<summary>Agent skills and their resources (364 files)</summary>
+<summary>Agent skills and their resources (368 files)</summary>
 
 - `.agents/skills/caveman/SKILL.md`
 - `.agents/skills/impeccable/SKILL.md`
@@ -373,12 +373,16 @@ Every item below is an exact path from the repository root. Sections are collaps
 - `.agents/skills/ui-ux-pro-max/scripts/validate_data.py`
 - `.agents/skills/visual-depth-materials/SKILL.md`
 - `.agents/skills/visual-depth-materials/references/README.md`
-- `.agents/skills/visual-depth-materials/references/assets/comparison-targets.svg`
-- `.agents/skills/visual-depth-materials/references/assets/glass-reflection.svg`
-- `.agents/skills/visual-depth-materials/references/assets/layer-stack.svg`
-- `.agents/skills/visual-depth-materials/references/assets/light-direction.svg`
-- `.agents/skills/visual-depth-materials/references/assets/material-cues.svg`
-- `.agents/skills/visual-depth-materials/references/assets/shadow-anatomy.svg`
+- `.agents/skills/visual-depth-materials/references/images/cast-shadow-sculpture.jpg`
+- `.agents/skills/visual-depth-materials/references/images/glass-facade-reflection.jpg`
+- `.agents/skills/visual-depth-materials/references/images/layered-shade-editor.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-components-1.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-components-2.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-light-direction.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-liquid-light.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-looks.png`
+- `.agents/skills/visual-depth-materials/references/images/open-glass-materials.png`
+- `.agents/skills/visual-depth-materials/references/images/water-reflection-hotel.jpg`
 - `.agents/skills/visual-depth-materials/references/glass-reflections.md`
 - `.agents/skills/visual-depth-materials/references/layering-and-elevation.md`
 - `.agents/skills/visual-depth-materials/references/lighting-and-materials.md`

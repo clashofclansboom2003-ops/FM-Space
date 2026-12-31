@@ -1,6 +1,6 @@
 # Verification
 
-![Original comparison diagram of a source reference and an adapted UI implementation](assets/comparison-targets.svg)
+Open the relevant local image references from [`images/`](images/) before comparing. Match an effect example at the effect level; match an approved UI comp at the component or screen level.
 
 ## Compare the correct thing
 

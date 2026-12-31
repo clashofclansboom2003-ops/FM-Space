@@ -11,7 +11,9 @@ Improve only the visual depth and material effects in an existing UI, then verif
 
 ## Read the local reference library
 
-Start with [`references/README.md`](references/README.md). Read only the guides relevant to this task. The guides include original diagrams stored beside them so they can be opened from FM-Space's Cloud workspace while Lewis uses Codex on iPad.
+Start with [`references/README.md`](references/README.md). Read the relevant guides and open the locally stored reference images they name. These images come from actual online design tools, component demos, and real-world photo sources. Do not substitute generated diagrams for the reference material. The files are in FM-Space so Codex can inspect them from the Cloud workspace while Lewis uses Codex on iPad.
+
+Before adding or recommending an image, open the actual image file and confirm that it visibly shows the effect described. A filename, page title, alt text, or social-card label is not proof; exclude title cards and images that do not show the effect. When reviewing candidate references with Lewis, display the image in the conversation so he can see what is being considered. Store accepted image files in this repo and record their exact source, creator or project, and source revision when available.
 
 ## Workflow
 
@@ -29,7 +31,7 @@ Use judgment to adapt an effect to the component and the available reference. Th
 
 ## Improve the skill from feedback
 
-When Lewis says he likes a reusable visual choice or corrects a mistake, automatically add the durable rule to this skill or the relevant reference guide. Keep one-off decisions in the current task. Tell him what lasting rule changed. If it is unclear whether feedback is reusable, ask before writing it as a general rule.
+When Lewis says he likes a reusable visual choice or corrects a mistake, automatically add the durable rule to this skill or the relevant reference guide. In particular, keep the library comprehensive, use real online source images, save the image files in FM-Space, and visually inspect every file before keeping it. Keep one-off decisions in the current task. Tell him what lasting rule changed. If it is unclear whether feedback is reusable, ask before writing it as a general rule.
 
 ## Walk it down once
 

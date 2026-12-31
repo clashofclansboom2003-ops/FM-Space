@@ -1,6 +1,12 @@
 # Glass, reflection, and refraction
 
-![Original diagram separating reflection, transmission, blur, and refraction cues on a glass-like UI surface](assets/glass-reflection.svg)
+![Five actual web glass treatments shown side by side: liquid, frosted, clear, smoked, and lensed](images/open-glass-looks.png)
+
+![An actual layered glass UI over a photographic wallpaper](images/open-glass-liquid-light.png)
+
+![Real reflection on a glass building facade](images/glass-facade-reflection.jpg)
+
+![Real reflection of a hotel in water](images/water-reflection-hotel.jpg)
 
 ## What happens in real life
 
@@ -9,7 +15,7 @@ Light can reflect from a glass surface and pass through it. As it enters and lea
 In web UI, the common CSS pieces are approximations:
 
 - `background-color` with alpha represents partial transmission/tint.
-- `backdrop-filter: blur(...)` blurs the already-rendered content behind a surface. It does **not** by itself simulate refraction or a correct glass reflection.
+- `backdrop-filter: blur(...)` filters the already-rendered content behind a surface. It does **not** by itself simulate refraction or a correct glass reflection.
 - A restrained edge highlight or gradient suggests a reflected light source.
 - SVG filters or masks can approximate distortion or edge behavior, but they still need to be tested in the target browsers.
 
@@ -54,4 +60,10 @@ Use the project's tokens for these custom properties. The opaque fallback must k
 
 ## Reference note
 
-The external Liquid Glass project in [Sources and licenses](sources.md) demonstrates edge refraction and reflected/transmitted content. Its repository is AGPL-3.0; use it for visual study only. No code or screenshots from it are copied into this library.
+The local UI captures show actual rendered treatments. The architecture photograph shows a physical reflection; use it to reason about how a reflected scene relates to the surface. These are comparison references, not a requirement to copy the source interface into FM-Space.
+
+## Sources behind the guidance
+
+- [MDN: `backdrop-filter`](https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter) describes filtering the pixels behind a translucent element.
+- [W3C Filter Effects: Filter Functions](https://drafts.fxtf.org/filter-effects/#FilterFunctions) defines CSS filters and their effect on rendered content.
+- [W3C Compositing and Blending](https://www.w3.org/TR/compositing-1/) describes how translucent layers combine with the scene below them.

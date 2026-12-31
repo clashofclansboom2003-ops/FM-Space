@@ -1,6 +1,6 @@
 # Lighting and material cues
 
-![Original diagram showing one light source, a highlight, shaded face, and cast shadow](assets/light-direction.svg)
+![The same rendered glass card with light from the left, top-left of centre, and top right](images/open-glass-light-direction.png)
 
 ## Real-world behavior
 
@@ -15,7 +15,7 @@ A UI illustration does not simulate full optics. CSS gradients and pseudo-elemen
 
 ## Material differences
 
-![Original diagram comparing matte, satin, glossy, and metallic UI surface cues](assets/material-cues.svg)
+![Actual optical material studies separating frost, simulated thickness, and spectral edge appearance](images/open-glass-materials.png)
 
 - **Matte:** broad, quiet shading; weak and soft highlights.
 - **Satin:** a restrained highlight with a soft transition; neither mirror-sharp nor chalky.
@@ -56,3 +56,9 @@ This example implies light arriving near the top/left. If the intended light is 
 - Reuse the scene's existing accent and surface colors. Do not invent a blue glow, cyan streak, or rim without a visible source and approval.
 - Decorative gradients and reflections must not reduce label, control, or focus contrast.
 - If a highlight needs to animate, respect reduced motion and verify that the static state still communicates the material.
+
+## Sources behind the guidance
+
+- [MDN: CSS gradients](https://developer.mozilla.org/en-US/docs/Web/CSS/gradient) explains the gradient types available to approximate smooth light and color transitions.
+- [MDN: `mix-blend-mode`](https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode) describes how highlight layers blend with their backdrop.
+- The local [light-direction comparison](images/open-glass-light-direction.png) shows why the highlight and shaded edge must move together when the implied source changes.

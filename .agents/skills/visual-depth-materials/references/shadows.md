@@ -1,6 +1,8 @@
 # Shadows
 
-![Original diagram comparing contact, ambient, cast, and inset shadows](assets/shadow-anatomy.svg)
+![Actual Layered Shade editor with a live shadow preview, light direction, offset, blur, spread, opacity, and inset controls](images/layered-shade-editor.png)
+
+![Photograph of a real cast shadow projected across a textured stone wall](images/cast-shadow-sculpture.jpg)
 
 ## Real-world behavior
 
@@ -47,3 +49,9 @@ If the shape has transparent pixels, `filter: drop-shadow(...)` can follow the a
 - Avoid using the same dramatic shadow on every element; elevation should show hierarchy.
 - Avoid a broad shadow plus a faint border when both create the same perimeter unless the reference shows both as separate material cues.
 - Check the result over the actual page background. A shadow that looks clean on white may become a muddy ring on a darker surface.
+
+## Sources behind the guidance
+
+- [CSS Backgrounds and Borders: box shadows](https://drafts.csswg.org/css-backgrounds-3/#box-shadow) is the normative description of CSS shadow shape, blur, spread, inset, and painting.
+- [MDN: `box-shadow`](https://developer.mozilla.org/en-US/docs/Web/CSS/box-shadow) is a practical reference for the CSS syntax used here.
+- [Material Design 3: Elevation](https://m3.material.io/styles/elevation/overview) describes elevation as a hierarchy cue, including shadow and surface color.
