@@ -4,6 +4,8 @@ description: "UI/UX design intelligence for web, mobile, and desktop. This skill
 ---
 # ui-ux-pro-max
 
+For FM-Space, treat iPad as the primary web design target: cover portrait and landscape first, then provide desktop and responsive phone layouts. Use a different primary device only when the user asks for it.
+
 UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility, interaction, responsive layout, typography, color, charts, and stack-specific UI implementation. Searchable local data: 79 searchable styles (50 active), 192 product palettes and reasoning profiles, 74 font pairings, 119 UX guidelines, 105 icons, 17 GSAP presets, 25 chart types, and 22 stacks.
 
 ## Companion Skill Packs

@@ -108,7 +108,7 @@ palettes.
 ### Responsiveness
 
 - responsive layout, adaptive grid
-- mobile-first, desktop-first
+- iPad-first, tablet-first, mobile-first, desktop-first
 - breakpoint, viewport
 - stacked layout, side-by-side
 

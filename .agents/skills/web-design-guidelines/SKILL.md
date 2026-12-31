@@ -11,6 +11,8 @@ metadata:
 
 Review files for compliance with Web Interface Guidelines.
 
+For FM-Space, review iPad portrait and landscape as the primary layouts, then check desktop and responsive phone layouts. Do not treat a desktop-only review as sufficient.
+
 ## How It Works
 
 1. Read the bundled guidelines at [references/command.md](references/command.md)

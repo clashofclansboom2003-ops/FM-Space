@@ -17,7 +17,7 @@
 tracking application. The page should feel powerful, motivating, and
 high-performance.
 
-**PLATFORM:** Web, Desktop-first
+**PLATFORM:** Web, iPad-first (portrait and landscape), with desktop and responsive phone layouts
 
 **PAGE STRUCTURE:**
 1. **Header**: Minimalist navigation with Pulse logo (left) and "Start Training"

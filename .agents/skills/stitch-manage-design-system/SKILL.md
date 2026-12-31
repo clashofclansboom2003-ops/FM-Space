@@ -14,7 +14,9 @@ allowed-tools:
 # Design-System
 
 Create a "source of truth" for your project's design language to ensure
-consistency across all future screens.
+consistency across all future screens. For FM-Space, design for iPad in portrait
+and landscape first, with desktop and responsive phone layouts. Keep Stitch API enum
+values exactly as documented; describe the iPad target in design notes and prompts.
 
 > [!NOTE]
 > Refer to your system prompt for instruction on handling MCP tool prefixes for

@@ -82,7 +82,7 @@ For **new screens**, use this template:
 ```markdown
 [Overall purpose and user intent of the page]
 
-**PLATFORM:** [Web/Mobile], [Desktop/Mobile]-first
+**PLATFORM:** Web, iPad-first (portrait and landscape), with desktop and responsive phone layouts.
 
 **PAGE STRUCTURE:**
 1. **Header:** [Description of navigation and branding]
@@ -142,7 +142,8 @@ is not already known.
 #### 3. Generate the Screen
 
 - **V2 (`/mcp/v2`):** Call `conversation_send_message` with the enhanced prompt
-  (include target device form factor such as Desktop/Mobile in `text`, and pass
+  (include the target device form factor in `text`; for FM-Space, default to iPad/tablet
+  layouts in portrait and landscape, with desktop and phone support as needed. Pass
   `contextPaths: ["DESIGN.md"]` if the project has a `DESIGN.md` file):
 
 ```json
@@ -164,6 +165,10 @@ is not already known.
   "deviceType": "DESKTOP"
 }
 ```
+
+  `deviceType` is an API enum, not the user-facing target description. Keep the
+  valid enum value shown by the API (for example, `DESKTOP`) and describe iPad
+  portrait/landscape plus desktop support in the enhanced prompt; do not invent an `IPAD` enum.
 
   Keep the new screen's ID from `outputComponents` (`design.screens[].name`) and
   use it for every later step: the screen may not be in `list_screens` yet.

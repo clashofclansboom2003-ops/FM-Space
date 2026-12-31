@@ -56,9 +56,9 @@ Skip these Git steps for conversation alone.
 
 ## Website design workflow
 
-When I share a rough website idea, with or without reference images:
+When I share a rough website idea, with or without reference images, treat iPad as FM-Space’s primary design target. Cover iPad portrait and landscape first, then provide desktop and responsive phone layouts. Use another primary device only when I ask for it:
 
-1. Inspect the idea and any images, then write a clear brief with the goal, scope, what to preserve, proposed behavior, and observable checks for phone, iPad, keyboard use, and accessibility. Show me the brief and ask whether it is right. Do not invoke design skills or change code until I approve the brief.
+1. Inspect the idea and any images, then write a clear brief with the goal, scope, what to preserve, proposed behavior, and observable checks for iPad, desktop, phone, keyboard use, and accessibility. Show me the brief and ask whether it is right. Do not invoke design skills or change code until I approve the brief.
 2. After I approve the brief, use `ui-ux-pro-max` to propose a design direction and ask me to approve it.
 3. After I approve the direction, use `stitch::generate-design` to create visual options in Stitch and let me choose one.
 4. Use `impeccable` to implement the design I chose. Show me the implementation and ask whether it looks right.

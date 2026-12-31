@@ -7,6 +7,8 @@ metadata:
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 
+For FM-Space, use iPad as the primary web target in portrait and landscape, with desktop and responsive phone layouts. Follow a different primary target only when the user asks for it.
+
 Core principles:
 - Finish the job. No hedging, no shortcuts: the deliverable is complete, except assets the user must provide.
 - **Looks before code.** On `USAGE_QUESTION_FIRST`, only sharing is optional. Ask verbatim, wait, save the user's Yes or No and rerun. When a new or replacement visual world rolls directions, the user picks one on the decision page (`serve-question --start`; Loop when LOOP_ROUND applies) before any site implementation code. Never offer them in chat or a question tool first, and a code-first build path does not skip the pick.
