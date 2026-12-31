@@ -1,4 +1,4 @@
-- 2026-12-31 — Added the Glass Button to the player-search submit and preset-filter links. Added reusable button/link variants at `src/components/ui/`, their local stylesheet, the `class-variance-authority` dependency and the `@/*` TypeScript alias. The project has TypeScript and Tailwind packages; Tailwind is not activated, so the component uses its own CSS.
+- 2026-12-31 — Restored the Glass Button source classes and full glass-effect CSS, mapping its theme colors to FM-Space. Enabled Tailwind theme and utility layers without Preflight, added the search and preset-filter link variants, and kept the component at `src/components/ui/`.
 
 - 2026-12-31 — Set iPad portrait and landscape as FM-Space’s primary design target, with desktop and responsive phone layouts, in `AGENTS.md` and the design skill guides. Updated the Generate Design example to iPad-first and preserved Stitch API enum values such as `DESKTOP`. No Stitch calls were made.
 

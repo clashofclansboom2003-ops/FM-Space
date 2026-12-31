@@ -56,7 +56,7 @@ export function SearchForm({edition, query, enabled, demo, filter}: {demo:boolea
             const value = event.currentTarget.value;
             timer.current = setTimeout(() => search(value), 320);
           }} />
-        <GlassButton className="search-glass-button" size="sm" type="submit" disabled={!enabled}>Search</GlassButton>
+        <GlassButton type="submit" disabled={!enabled}>Search</GlassButton>
       </div>
     </form>
     {demo && <nav className="filters" aria-label="Quick filters">

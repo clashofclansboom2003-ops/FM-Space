@@ -6,29 +6,35 @@ function cn(...inputs: (string | undefined | null | false)[]): string {
   return inputs.filter(Boolean).join(' ');
 }
 
-const glassButtonVariants = cva('glass-button-control', {
-  variants: {
-    size: {
-      default: 'glass-button-size-default',
-      sm: 'glass-button-size-sm',
-      lg: 'glass-button-size-lg',
-      icon: 'glass-button-size-icon',
+const glassButtonVariants = cva(
+  'relative isolate all-unset cursor-pointer rounded-full transition-all',
+  {
+    variants: {
+      size: {
+        default: 'text-base font-medium',
+        sm: 'text-sm font-medium',
+        lg: 'text-lg font-medium',
+        icon: 'h-10 w-10',
+      },
     },
+    defaultVariants: { size: 'default' },
   },
-  defaultVariants: { size: 'default' },
-});
+);
 
-const glassButtonTextVariants = cva('glass-button-text', {
-  variants: {
-    size: {
-      default: 'glass-button-label-default',
-      sm: 'glass-button-label-sm',
-      lg: 'glass-button-label-lg',
-      icon: 'glass-button-label-icon',
+const glassButtonTextVariants = cva(
+  'glass-button-text relative block select-none tracking-tighter',
+  {
+    variants: {
+      size: {
+        default: 'px-6 py-3.5',
+        sm: 'px-4 py-2',
+        lg: 'px-8 py-4',
+        icon: 'flex h-10 w-10 items-center justify-center',
+      },
     },
+    defaultVariants: { size: 'default' },
   },
-  defaultVariants: { size: 'default' },
-});
+);
 
 export interface GlassButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -38,7 +44,7 @@ export interface GlassButtonProps
 
 const GlassButton = React.forwardRef<HTMLButtonElement, GlassButtonProps>(
   ({ className, children, size, contentClassName, ...props }, ref) => (
-    <div className={cn('glass-button-wrap', className)}>
+    <div className={cn('glass-button-wrap cursor-pointer rounded-full', className)}>
       <button className={cn('glass-button', glassButtonVariants({ size }))} ref={ref} {...props}>
         <span className={cn(glassButtonTextVariants({ size }), contentClassName)}>{children}</span>
       </button>
@@ -58,7 +64,7 @@ export type GlassButtonLinkProps = Omit<React.ComponentPropsWithoutRef<typeof Li
 
 const GlassButtonLink = React.forwardRef<HTMLAnchorElement, GlassButtonLinkProps>(
   ({ className, children, size, contentClassName, ...props }, ref) => (
-    <div className={cn('glass-button-wrap', className)}>
+    <div className={cn('glass-button-wrap cursor-pointer rounded-full', className)}>
       <Link className={cn('glass-button', 'glass-button-link', glassButtonVariants({ size }))} ref={ref} {...props}>
         <span className={cn(glassButtonTextVariants({ size }), contentClassName)}>{children}</span>
       </Link>

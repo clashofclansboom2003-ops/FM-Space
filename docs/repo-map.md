@@ -489,7 +489,7 @@ Every item below is an exact path from the repository root. Sections are collaps
 </details>
 
 <details>
-<summary>Root configuration and entry files (11 files)</summary>
+<summary>Root configuration and entry files (12 files)</summary>
 
 - `.gitignore`
 - `AGENTS.md`
@@ -500,6 +500,7 @@ Every item below is an exact path from the repository root. Sections are collaps
 - `next.config.ts`
 - `package-lock.json`
 - `package.json`
+- `postcss.config.mjs`
 - `skills-lock.json`
 - `tsconfig.json`
 
