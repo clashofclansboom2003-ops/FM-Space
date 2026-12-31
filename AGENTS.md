@@ -80,8 +80,15 @@ Match the requested name or folder to its exact path. Read that file directly. N
 | `ui-ux-pro-max` | UI/UX design intelligence and its grouped companion packs | `.agents/skills/ui-ux-pro-max/SKILL.md` |
 | `impeccable` | Frontend design, critique and refinement | `.agents/skills/impeccable/SKILL.md` |
 | `web-design-guidelines` | Vercel Web Interface Guidelines review | `.agents/skills/web-design-guidelines/SKILL.md` |
-| `design-effects-skill` | General UI effects, interaction animation, glass and visual FX; use `visual-depth-materials` for focused depth/material work in an existing UI | `.agents/skills/design-effects-skill/SKILL.md` |
-| `visual-depth-materials` | Layering, elevation, lighting, shadows, glass and reflection effects for existing UI | `.agents/skills/visual-depth-materials/SKILL.md`; guides and downloaded online reference images are in `.agents/skills/visual-depth-materials/references/` |
+| `ai-lights` | Animated rim lighting for agent UI states | `.agents/skills/ai-lights/SKILL.md` |
+| `blur-glow` | Blur and glow effects | `.agents/skills/blur-glow/SKILL.md` |
+| `color-depth` | Layered material depth for buttons | `.agents/skills/color-depth/SKILL.md` |
+| `emboss` | Raised or recessed surface relief | `.agents/skills/emboss/SKILL.md` |
+| `glass-type` | Translucent glass typography | `.agents/skills/glass-type/SKILL.md` |
+| `holo` | Holographic and iridescent surfaces | `.agents/skills/holo/SKILL.md` |
+| `liquid-metal` | Reflective liquid-metal surfaces | `.agents/skills/liquid-metal/SKILL.md` |
+| `liquid-ui` | Liquid-shaped UI elements | `.agents/skills/liquid-ui/SKILL.md` |
+| `slide-stack` | Layered panels and stacked transitions | `.agents/skills/slide-stack/SKILL.md` |
 | `stitch::generate-design` | Create visual options from an approved brief | `.agents/skills/stitch-generate-design/SKILL.md` |
 | `stitch::manage-design-system` | Create or update a Stitch design system; show the proposal and wait for approval before saving it in Stitch | `.agents/skills/stitch-manage-design-system/SKILL.md` |
 
