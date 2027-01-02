@@ -1,5 +1,17 @@
 # Latest development handoff
 
+- Added `docs/my-save/performance.md` from two user-provided FM27 Touch screenshots: Salford's 0–0 home draw with Wigan (xG 1.03–1.58), the game's season assessment, and the manager's fast-counterattack/controlled-injury aim. Tactical advice is deferred until after the requested FM-Space push.
+
+- Updated the save notebook from two clearer OOP screenshots: Fahrenhorst's role is SDM; short goalkeeper distribution is No; pressing trap and cross engagement are Balanced. Local only; no commit or push.
+
+- Added `docs/my-save/` as the local FM27 Touch save notebook from five tactic photographs dated 4 March 2028. Recorded the active “2 Main” shape, XI, visible IP/OOP roles, and team instructions in `tactic-main.md`. Marked the clipped OOP settings and unclear DM role for follow-up. No gameplay recommendation, commit, or push.
+
+- Added a resumable, concurrent FM Blog profile importer and completed a local 28-player pilot. All 28 IDs matched and saved individual attributes, hidden values, roles, career history, and target-profile text in `data/fmblog-squad.jsonl`. Best observed short-run rate was 12.65 players/s at 8 workers; the final gzip run measured 11.61 players/s. See `docs/fmblog-import-pilot.md`. No application database, commit, or push.
+
+- Tested all 28 screenshot-derived FM27 IDs against FM Blog and FM27 Database Wiki. Both matched 28/28 IDs; FM Blog exposed 28/28 full attribute profiles, while Wiki exposed 21/28 full profiles plus seven index-only records. The scored comparison, individual links, dataset versions, and a Wiki data-quality anomaly are in `docs/fm27-public-database-test.md`. No application data was imported. Local only; no commit or push.
+
+- Transcribed 28 distinct player names and unique IDs from two FM27 team screenshots into `docs/player-ids-2028-save.md`. Subsequently verified Cieran Slicker's exact ID against his FM Scout FM27 profile and documented the baseline-versus-save distinction there. No 2028 player attributes or application data were changed. Local only; no commit or push.
+
 - 2026-12-31 — Corrected the skill selection to use only the nine focused effect skills from `arla6ka/design.how`, each installed as a separate project-local skill with its full source support files and MIT license. Removed the standalone `design-effects-skill` and the custom `visual-depth-materials` umbrella skill and its references at Lewis’s request. Updated the skill lookup and repo map. No app code changed.
 
 - 2026-12-31 — Lewis rejected the first brand-sheet color combination as visually mismatched. Recorded that feedback in the project-local UI/UX Pro Max skill. The live Glass Button styling is a fixed reference for the replacement palette; its background colors must be chosen to suit the glass treatment. No replacement palette has been approved or applied.

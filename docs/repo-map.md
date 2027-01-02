@@ -10,6 +10,7 @@ Use the guide to choose an area; search the inventory by filename or folder for 
 - **Player search, scoring, forms and motion:** `src/features/players/`
 - **Server data and demo fixtures:** `src/server/`
 - **Database schema and import tooling:** `database/` and `scripts/`
+- **Local research data snapshots:** `data/`
 - **Design skills and visual references:** `.agents/skills/`; the effect-specific design.how skills are installed as separate folders; Stitch skills are under `.agents/skills/stitch-*`; UI UX Pro Max companion packs are under `.agents/skills/ui-ux-pro-max/companions/`
 - **Codex specialist agents:** `.codex/agents/`
 - **Project notes, audits and launch guidance:** `docs/`; design discovery notes are in `brainstorms/`
@@ -513,9 +514,16 @@ Every item below is an exact path from the repository root. Sections are collaps
 </details>
 
 <details>
-<summary>Database (1 files)</summary>
+<summary>Database (1 file)</summary>
 
 - `database/001_player_snapshots.sql`
+
+</details>
+
+<details>
+<summary>Research data (1 file)</summary>
+
+- `data/fmblog-squad.jsonl`
 
 </details>
 
@@ -527,14 +535,20 @@ Every item below is an exact path from the repository root. Sections are collaps
 </details>
 
 <details>
-<summary>Documentation (11 files)</summary>
+<summary>Documentation (17 files)</summary>
 
 - `docs/audits/audit.md`
+- `docs/blackpool-side-business-summary.pdf`
 - `docs/brand-guidelines.md`
 - `docs/brand-sheet.html`
-- `docs/blackpool-side-business-summary.pdf`
 - `docs/data-and-launch.md`
 - `docs/development-notes/latest.md`
+- `docs/fm27-public-database-test.md`
+- `docs/fmblog-import-pilot.md`
+- `docs/my-save/README.md`
+- `docs/my-save/performance.md`
+- `docs/my-save/tactic-main.md`
+- `docs/player-ids-2028-save.md`
 - `docs/repo-map.md`
 - `docs/screenshots/ipad-portrait-profile.png`
 - `docs/screenshots/ipad-portrait-search.png`
@@ -569,8 +583,9 @@ Every item below is an exact path from the repository root. Sections are collaps
 </details>
 
 <details>
-<summary>Project scripts (1 files)</summary>
+<summary>Project scripts (2 files)</summary>
 
+- `scripts/import-fmblog.py`
 - `scripts/import.mjs`
 
 </details>
